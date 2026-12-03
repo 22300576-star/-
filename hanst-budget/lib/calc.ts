@@ -1,4 +1,5 @@
-import { getAccount, JANG_ORDER, INCOME_JANG } from './accounts';
+import { getAccount, hangDescription, JANG_ORDER, INCOME_JANG } from './accounts';
+import { incomeFundSplit, itemFundSplit } from './lines';
 import { getTeam, TEAMS, teamOrder } from './teams';
 import type {
   BudgetDocument,
@@ -101,7 +102,11 @@ export function teamSummaries(doc: BudgetDocument): TeamSummary[] {
     const tot = totalsOf(items);
     const allocation = allocationOf(doc, t.id);
     const byFund: Record<Fund, number> = { 학생회비: 0, 비학생회비: 0 };
-    for (const it of items) byFund[it.fund] += actualOf(it);
+    for (const it of items) {
+      const sp = itemFundSplit(it, 'actual');
+      byFund.학생회비 += sp.학생회비;
+      byFund.비학생회비 += sp.비학생회비;
+    }
     return {
       teamId: t.id,
       name: t.name,
@@ -134,7 +139,7 @@ export function kpiOf(doc: BudgetDocument): Kpi {
     totalActual,
     remaining: totalBudget - totalActual,
     rate: rateOf(totalActual, totalBudget),
-    incomeTotal: doc.incomes.reduce((s, i) => s + i.amount, 0),
+    incomeTotal: doc.incomes.reduce((s, i) => s + incomeFundSplit(i, 'budget').total, 0),
     carryOver: doc.incomes.filter((i) => i.gwan === '이월금').reduce((s, i) => s + i.amount, 0),
   };
 }
@@ -154,8 +159,16 @@ function fundRow(student: number, nonStudent: number): FundRow {
 export function fundSummary(doc: BudgetDocument, stage: 'budget' | 'actual') {
   const inc = { 학생회비: 0, 비학생회비: 0 } as Record<Fund, number>;
   const exp = { 학생회비: 0, 비학생회비: 0 } as Record<Fund, number>;
-  for (const i of doc.incomes) inc[i.fund] += stage === 'budget' ? i.amount : i.actualAmount ?? 0;
-  for (const it of doc.items) exp[it.fund] += stage === 'budget' ? confirmedBudget(it) : actualOf(it);
+  for (const i of doc.incomes) {
+    const sp = incomeFundSplit(i, stage);
+    inc.학생회비 += sp.학생회비;
+    inc.비학생회비 += sp.비학생회비;
+  }
+  for (const it of doc.items) {
+    const sp = itemFundSplit(it, stage);
+    exp.학생회비 += sp.학생회비;
+    exp.비학생회비 += sp.비학생회비;
+  }
   const income = fundRow(inc.학생회비, inc.비학생회비);
   const expense = fundRow(exp.학생회비, exp.비학생회비);
   const balance = fundRow(income.student - expense.student, income.nonStudent - expense.nonStudent);
@@ -249,7 +262,7 @@ function add(a: Amounts, b: Amounts) {
 }
 
 function buildSection(
-  rows: { jang: string; gwan: string; hang: string; description: string; fund: Fund; confirmed: number; value: number; basis: string; id: string }[],
+  rows: { jang: string; gwan: string; hang: string; description: string; student: number; nonStudent: number; confirmed: number; value: number; basis: string; id: string }[],
 ): LedgerSection {
   const jangMap = new Map<string, Map<string, Map<string, LedgerLine>>>();
   for (const r of rows) {
@@ -261,8 +274,8 @@ function buildSection(
       hm.get(r.hang) ??
       ({ key: `${r.gwan}/${r.hang}`, hang: r.hang, description: r.description, confirmed: 0, student: 0, nonStudent: 0, total: 0, basis: '', itemIds: [] } as LedgerLine);
     line.confirmed += r.confirmed;
-    if (r.fund === '학생회비') line.student += r.value;
-    else line.nonStudent += r.value;
+    line.student += r.student;
+    line.nonStudent += r.nonStudent;
     line.total += r.value;
     if (r.basis) line.basis = line.basis ? `${line.basis} + ${r.basis}` : r.basis;
     line.itemIds.push(r.id);
@@ -288,16 +301,18 @@ export function ledgerExpense(items: BudgetItem[], stage: 'budget' | 'actual'): 
   return buildSection(
     items.map((it) => {
       const a = getAccount(it.hang);
-      const value = stage === 'budget' ? confirmedBudget(it) : actualOf(it);
+      const sp = itemFundSplit(it, stage);
+      const value = sp.total;
       return {
-        jang: a.jang,
-        gwan: a.gwan,
+        jang: it.jang || a.jang,
+        gwan: it.name.trim() || '관 미지정',
         hang: a.hang,
         description: a.description,
-        fund: it.fund,
+        student: sp.학생회비,
+        nonStudent: sp.비학생회비,
         confirmed: confirmedBudget(it),
         value,
-        basis: value ? `${it.name} ${new Intl.NumberFormat('ko-KR').format(value)}` : '',
+        basis: it.basis?.trim() || (value ? `${it.name} ${new Intl.NumberFormat('ko-KR').format(value)}` : ''),
         id: it.id,
       };
     }),
@@ -307,16 +322,18 @@ export function ledgerExpense(items: BudgetItem[], stage: 'budget' | 'actual'): 
 export function ledgerIncome(incomes: IncomeItem[], stage: 'budget' | 'actual'): LedgerSection {
   return buildSection(
     incomes.map((i) => {
-      const value = stage === 'budget' ? i.amount : i.actualAmount ?? 0;
+      const sp = incomeFundSplit(i, stage);
+      const value = sp.total;
       return {
-        jang: INCOME_JANG[i.gwan] ?? '운영비',
-        gwan: i.gwan,
-        hang: i.name,
-        description: i.basis,
-        fund: i.fund,
-        confirmed: i.amount,
+        jang: i.jang || INCOME_JANG[i.gwan] || '운영비',
+        gwan: i.name.trim() || i.gwan,
+        hang: i.gwan,
+        description: hangDescription('income', i.gwan),
+        student: sp.학생회비,
+        nonStudent: sp.비학생회비,
+        confirmed: incomeFundSplit(i, 'budget').total,
         value,
-        basis: value ? `${i.name} ${new Intl.NumberFormat('ko-KR').format(value)}` : '',
+        basis: i.basis?.trim() || (value ? `${i.name} ${new Intl.NumberFormat('ko-KR').format(value)}` : ''),
         id: i.id,
       };
     }),
@@ -343,7 +360,7 @@ export function auditDocument(doc: BudgetDocument): AuditIssue[] {
   if (incomplete.length)
     issues.push({
       kind: '입력 누락',
-      message: `사업명·항·금액 중 비어 있는 줄이 ${incomplete.length}개 있습니다.`,
+      message: `관·항·금액 중 비어 있는 줄이 ${incomplete.length}개 있습니다.`,
       detail: incomplete.map((i) => i.name.trim() || '(이름 없음)').join(' / '),
       itemIds: incomplete.map((i) => i.id),
       teamId: incomplete[0]?.teamId,
@@ -358,11 +375,11 @@ export function auditDocument(doc: BudgetDocument): AuditIssue[] {
       itemIds: over.map((i) => i.id),
     });
 
-  const noReceipt = doc.items.filter((i) => actualOf(i) > 0 && !i.receipt);
+  const noReceipt = doc.items.filter((i) => actualOf(i) > 0 && !i.receipt && !i.pumui?.length);
   if (noReceipt.length)
     issues.push({
       kind: '영수증 누락',
-      message: `집행했지만 영수증이 없는 항목이 ${noReceipt.length}건 있습니다.`,
+      message: `결산 금액은 있는데 품의서(영수증)가 없는 항이 ${noReceipt.length}개 있습니다.`,
       detail: noReceipt.map((i) => i.name).join(' / '),
       itemIds: noReceipt.map((i) => i.id),
     });

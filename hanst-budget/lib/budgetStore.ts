@@ -16,6 +16,7 @@
  */
 import { compressToEncodedURIComponent, decompressFromEncodedURIComponent } from 'lz-string';
 import { customAlphabet } from 'nanoid';
+import { normalizeHangKey } from './accounts';
 import { createEmptyDocument } from './emptyDoc';
 import type { BudgetDocument, BudgetItem, DocMeta, IncomeItem, ShareLink, TeamAllocation } from './types';
 
@@ -66,6 +67,12 @@ function isDocument(v: unknown): v is BudgetDocument {
   );
 }
 
+/** 예전 계정 키(관/항)를 새 키(장/항)로 바꾼다 */
+function migrate(doc: BudgetDocument): BudgetDocument {
+  if (doc.items.every((i) => normalizeHangKey(i.hang) === i.hang)) return doc;
+  return { ...doc, items: doc.items.map((i) => ({ ...i, hang: normalizeHangKey(i.hang) })) };
+}
+
 /** 공유용으로 문서를 가볍게: 이미지 dataUrl 제거, 스냅샷 제거 */
 export function stripForShare(doc: BudgetDocument): BudgetDocument {
   return {
@@ -108,7 +115,7 @@ class LocalStorageBudgetStore implements BudgetStore {
     try {
       const parsed: unknown = JSON.parse(raw);
       if (!isDocument(parsed)) throw new Error('invalid');
-      return parsed;
+      return migrate(parsed);
     } catch {
       const empty = createEmptyDocument();
       this.write(empty);

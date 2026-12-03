@@ -282,7 +282,7 @@ export function ItemFormDialog({ open, item, defaultTeam, onSave, onClose }: Pro
               {errors.hang ? (
                 <p className="mt-1 text-xs text-over">{errors.hang}</p>
               ) : (
-                account && <p className="mt-1 text-xs text-ink-sub">{account.jang} › {account.gwan} — {account.description}</p>
+                account && <p className="mt-1 text-xs text-ink-sub">{account.jang} — {account.description}</p>
               )}
             </div>
             <div className="sm:col-span-2">

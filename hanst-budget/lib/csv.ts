@@ -28,8 +28,8 @@ export function buildCsv(items: BudgetItem[]): string {
       [
         it.executedAt ?? '',
         getTeam(it.teamId).name,
-        a.jang,
-        a.gwan,
+        it.jang || a.jang,
+        it.name,
         a.hang,
         it.name,
         it.vendor,
