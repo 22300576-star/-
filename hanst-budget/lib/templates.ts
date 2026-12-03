@@ -16,7 +16,7 @@ export const TEAM_TEMPLATES: Record<TeamId, { name: string; hang: string; unitLa
     { name: '사무용품', hang: '사무환경/사무용품비', unitLabel: '개' },
   ],
   deco: [
-    { name: '포토존 제작', hang: '한스트/운영비', unitLabel: '개' },
+    { name: '무대·공간 장식 제작', hang: '한스트/운영비', unitLabel: '개' },
     { name: '현수막·배너 출력', hang: '한스트/광고 선전비', unitLabel: '장' },
     { name: '공간 연출 소품', hang: '한스트/운영비', unitLabel: '개' },
   ],

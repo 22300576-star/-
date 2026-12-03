@@ -38,7 +38,7 @@ function PasteBox({ onAdd, onClose }: { onAdd: (rows: ReturnType<typeof parsePas
         autoFocus
         rows={5}
         className="input num mt-2 font-mono text-xs"
-        placeholder={'현수막 출력\t광고 선전비\t68000\t10\t장\n포토존 목재\t운영비\t425000\t2\t개'}
+        placeholder={'세부 항목명 ⇥ 비목 ⇥ 단가 ⇥ 수량 ⇥ 단위 ⇥ 비고\n(엑셀에서 여러 줄을 복사해 그대로 붙여넣으세요)'}
         value={text}
         onChange={(e) => setText(e.target.value)}
         aria-label="붙여넣을 표"
