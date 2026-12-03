@@ -320,7 +320,7 @@ export function ledgerIncome(incomes: IncomeItem[], stage: 'budget' | 'actual'):
 
 /* ───────── 검사 (Audit) ───────── */
 
-export type AuditKind = '예산초과' | '영수증 누락' | '팀 편성 초과' | '배정 초과' | '거래처 표기' | '개인선결제 미정산';
+export type AuditKind = '입력 누락' | '예산초과' | '영수증 누락' | '팀 편성 초과' | '배정 초과' | '거래처 표기' | '개인선결제 미정산';
 
 export interface AuditIssue {
   kind: AuditKind;
@@ -333,6 +333,16 @@ export interface AuditIssue {
 export function auditDocument(doc: BudgetDocument): AuditIssue[] {
   const issues: AuditIssue[] = [];
   const nf = new Intl.NumberFormat('ko-KR');
+
+  const incomplete = doc.items.filter((i) => !i.hang || !i.name.trim() || i.unitPrice <= 0);
+  if (incomplete.length)
+    issues.push({
+      kind: '입력 누락',
+      message: `비목·항목명·단가 중 비어 있는 항목이 ${incomplete.length}건 있습니다.`,
+      detail: incomplete.map((i) => i.name.trim() || '(이름 없음)').join(' / '),
+      itemIds: incomplete.map((i) => i.id),
+      teamId: incomplete[0]?.teamId,
+    });
 
   const over = doc.items.filter((i) => actualOf(i) > confirmedBudget(i));
   if (over.length)
@@ -364,7 +374,7 @@ export function auditDocument(doc: BudgetDocument): AuditIssue[] {
   }
 
   const k = kpiOf(doc);
-  if (k.totalBudget > k.incomeTotal)
+  if (k.incomeTotal > 0 && k.totalBudget > k.incomeTotal)
     issues.push({
       kind: '배정 초과',
       message: '팀 배정 예산 합계가 수입 총계를 넘습니다.',

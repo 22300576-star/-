@@ -4,6 +4,7 @@ import { ShieldCheck, AlertTriangle } from 'lucide-react';
 import type { AuditIssue } from '@/lib/calc';
 
 const TONE: Record<AuditIssue['kind'], string> = {
+  '입력 누락': 'bg-slate-100 text-slate-800 ring-slate-200',
   예산초과: 'bg-red-50 text-red-800 ring-red-100',
   '영수증 누락': 'bg-amber-50 text-amber-900 ring-amber-100',
   '팀 편성 초과': 'bg-red-50 text-red-800 ring-red-100',

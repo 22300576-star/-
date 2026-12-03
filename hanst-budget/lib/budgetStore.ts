@@ -16,26 +16,30 @@
  */
 import { compressToEncodedURIComponent, decompressFromEncodedURIComponent } from 'lz-string';
 import { customAlphabet } from 'nanoid';
-import { createSeedDocument } from './seed';
-import type { BudgetDocument, BudgetItem, IncomeItem, ShareLink, TeamAllocation } from './types';
+import { createEmptyDocument } from './emptyDoc';
+import type { BudgetDocument, BudgetItem, DocMeta, IncomeItem, ShareLink, TeamAllocation } from './types';
 
 export interface BudgetStore {
   load(): Promise<BudgetDocument>;
+  updateMeta(meta: Partial<Pick<DocMeta, 'title' | 'orgName' | 'fiscalYear'>>): Promise<BudgetDocument>;
   saveItem(item: BudgetItem): Promise<BudgetDocument>;
+  saveItems(items: BudgetItem[]): Promise<BudgetDocument>;
   deleteItem(id: string): Promise<BudgetDocument>;
   saveIncome(income: IncomeItem): Promise<BudgetDocument>;
   deleteIncome(id: string): Promise<BudgetDocument>;
   setAllocations(a: TeamAllocation[]): Promise<BudgetDocument>;
   createShareLink(mode: 'live' | 'snapshot'): Promise<ShareLink>;
   getByShareId(shareId: string): Promise<BudgetDocument | null>;
-  resetToSeed(): Promise<BudgetDocument>;
+  resetAll(): Promise<BudgetDocument>;
   exportJson(): Promise<string>;
   importJson(json: string): Promise<BudgetDocument>;
   subscribe(cb: (doc: BudgetDocument) => void): () => void;
 }
 
 export const DEFAULT_SHARE_ID = 'hanst-2027';
-export const STORAGE_KEY = 'hanst-budget:v1:doc';
+export const STORAGE_KEY = 'hanst-budget:v2:doc';
+/** 예전 버전(더미 데이터가 들어 있던 저장소). 로드 시 지운다 */
+const LEGACY_KEYS = ['hanst-budget:v1:doc'];
 export const ADMIN_SESSION_KEY = 'hanst-budget:admin';
 
 export class StoreError extends Error {
@@ -94,21 +98,22 @@ class LocalStorageBudgetStore implements BudgetStore {
   private storageHandler: ((e: StorageEvent) => void) | null = null;
 
   private read(): BudgetDocument {
-    if (typeof window === 'undefined') return createSeedDocument();
+    if (typeof window === 'undefined') return createEmptyDocument();
+    LEGACY_KEYS.forEach((k) => window.localStorage.removeItem(k));
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) {
-      const seed = createSeedDocument();
-      this.write(seed);
-      return seed;
+      const empty = createEmptyDocument();
+      this.write(empty);
+      return empty;
     }
     try {
       const parsed: unknown = JSON.parse(raw);
       if (!isDocument(parsed)) throw new Error('invalid');
       return parsed;
     } catch {
-      const seed = createSeedDocument();
-      this.write(seed);
-      throw new StoreError('저장된 데이터를 읽지 못해 초기 데이터로 복구했습니다.', 'parse');
+      const empty = createEmptyDocument();
+      this.write(empty);
+      throw new StoreError('저장된 데이터를 읽지 못해 빈 문서로 다시 시작합니다.', 'parse');
     }
   }
 
@@ -151,16 +156,23 @@ class LocalStorageBudgetStore implements BudgetStore {
     return this.read();
   }
 
+  async updateMeta(meta: Partial<Pick<DocMeta, 'title' | 'orgName' | 'fiscalYear'>>) {
+    return this.commit((doc) => ({ ...doc, meta: { ...doc.meta, ...meta } }));
+  }
+
   async saveItem(item: BudgetItem) {
-    const normalized: BudgetItem = {
-      ...item,
-      budgetAmount: item.unitPrice * item.quantity,
-      updatedAt: new Date().toISOString(),
-    };
+    return this.saveItems([item]);
+  }
+
+  async saveItems(items: BudgetItem[]) {
+    const now = new Date().toISOString();
     return this.commit((doc) => {
-      const idx = doc.items.findIndex((i) => i.id === item.id);
-      if (idx >= 0) doc.items[idx] = normalized;
-      else doc.items.push(normalized);
+      for (const item of items) {
+        const normalized: BudgetItem = { ...item, budgetAmount: item.unitPrice * item.quantity, updatedAt: now };
+        const idx = doc.items.findIndex((i) => i.id === item.id);
+        if (idx >= 0) doc.items[idx] = normalized;
+        else doc.items.push(normalized);
+      }
       return doc;
     });
   }
@@ -214,14 +226,13 @@ class LocalStorageBudgetStore implements BudgetStore {
     return doc;
   }
 
-  async resetToSeed() {
+  async resetAll() {
     const current = this.safeRead();
-    const seed = createSeedDocument();
-    seed.meta.version = current.meta.version + 1;
-    seed.meta.updatedAt = new Date().toISOString();
-    this.write(seed);
-    this.emit(seed);
-    return seed;
+    const empty = createEmptyDocument();
+    empty.meta = { ...empty.meta, title: current.meta.title, orgName: current.meta.orgName, fiscalYear: current.meta.fiscalYear, version: current.meta.version + 1 };
+    this.write(empty);
+    this.emit(empty);
+    return empty;
   }
 
   async exportJson() {

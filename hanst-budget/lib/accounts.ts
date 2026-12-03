@@ -36,7 +36,10 @@ export function accountKey(a: Pick<AccountHang, 'gwan' | 'hang'>): string {
 
 const byKey = new Map(EXPENSE_ACCOUNTS.map((a) => [accountKey(a), a]));
 
+export const UNASSIGNED: AccountHang = { jang: '미분류', gwan: '미분류', hang: '비목 미지정', description: '' };
+
 export function getAccount(key: string): AccountHang {
+  if (!key) return UNASSIGNED;
   const a = byKey.get(key);
   if (a) return a;
   const [gwan = '기타', hang = key] = key.split('/');
@@ -48,7 +51,7 @@ export function accountPath(key: string): string {
   return `${a.jang} › ${a.gwan}`;
 }
 
-export const JANG_ORDER = ['운영비', '정기 사업비', '비정기 사업비', '기타 사업비'];
+export const JANG_ORDER = ['운영비', '정기 사업비', '비정기 사업비', '기타 사업비', '미분류'];
 
 /** 드롭다운 optgroup 용: `장 > 관` → 항 목록 */
 export function groupedAccounts(): { label: string; options: AccountHang[] }[] {
