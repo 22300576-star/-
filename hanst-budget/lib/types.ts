@@ -1,0 +1,95 @@
+export type TeamId = 'hq' | 'plan' | 'deco' | 'saesum' | 'media' | 'support';
+export type Fund = '학생회비' | '비학생회비';
+export type PaymentMethod = '공용카드' | '계좌이체' | '개인선결제';
+export type StoredStatus = '예산편성' | '지출대기' | '영수증검토' | '정산완료';
+export type ItemStatus = StoredStatus | '예산초과';
+export type Stage = '예산안' | '결산안';
+export type IncomeGwan = '이월금' | '학생경비' | '사업 수익금' | '교비 지원금';
+
+export const FUNDS: Fund[] = ['학생회비', '비학생회비'];
+export const PAYMENT_METHODS: PaymentMethod[] = ['공용카드', '계좌이체', '개인선결제'];
+export const STORED_STATUSES: StoredStatus[] = ['예산편성', '지출대기', '영수증검토', '정산완료'];
+export const ITEM_STATUSES: ItemStatus[] = ['예산편성', '지출대기', '영수증검토', '정산완료', '예산초과'];
+export const INCOME_GWANS: IncomeGwan[] = ['이월금', '학생경비', '사업 수익금', '교비 지원금'];
+
+export interface Receipt {
+  kind: 'image' | 'url';
+  dataUrl?: string;
+  url?: string;
+  fileName?: string;
+  uploadedAt: string;
+}
+
+export interface IncomeItem {
+  id: string;
+  gwan: IncomeGwan;
+  name: string;
+  fund: Fund;
+  amount: number;
+  actualAmount: number | null;
+  basis: string;
+  note: string;
+}
+
+export interface BudgetItem {
+  id: string;
+  teamId: TeamId;
+  hang: string;
+  name: string;
+  vendor: string;
+  fund: Fund;
+  unitPrice: number;
+  quantity: number;
+  unitLabel: string;
+  budgetAmount: number;
+  revisedAmount: number | null;
+  actualAmount: number | null;
+  executedAt: string | null;
+  paymentMethod: PaymentMethod | null;
+  reason: string;
+  receipt: Receipt | null;
+  status: StoredStatus;
+  note: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface TeamAllocation {
+  teamId: TeamId;
+  amount: number;
+}
+
+export interface ShareLink {
+  shareId: string;
+  createdAt: string;
+  mode: 'live' | 'snapshot';
+  snapshot?: BudgetDocument;
+}
+
+export interface DocMeta {
+  title: string;
+  orgName: string;
+  fiscalYear: number;
+  version: number;
+  updatedAt: string;
+}
+
+export interface BudgetDocument {
+  meta: DocMeta;
+  incomes: IncomeItem[];
+  allocations: TeamAllocation[];
+  items: BudgetItem[];
+  shareLinks: ShareLink[];
+}
+
+export interface ItemFilter {
+  team: TeamId | 'all';
+  statuses: ItemStatus[];
+  query: string;
+}
+
+export type SortKey = 'default' | 'executedAt' | 'budget' | 'actual' | 'diff';
+export interface SortState {
+  key: SortKey;
+  dir: 'asc' | 'desc';
+}
