@@ -23,6 +23,7 @@ import { AccountFinder } from './AccountFinder';
 import { BasisDialog } from './BasisDialog';
 import { LedgerSection, type SheetRow } from './LedgerSection';
 import { PumuiDialog } from './PumuiDialog';
+import { NightCard } from '@/components/brand/Brand';
 
 const STAGES: { id: SheetStage; hint: string }[] = [
   { id: '예산안', hint: '편성 금액을 적습니다.' },
@@ -65,7 +66,7 @@ type Tab = TeamId | 'total';
 type BasisTarget = { kind: CatalogKind; id: string } | null;
 type Confirm = { kind: 'item'; item: BudgetItem } | { kind: 'income'; income: IncomeItem } | { kind: 'reset' } | null;
 
-export function SheetEditor({ modeSwitch }: { modeSwitch: ReactNode }) {
+export function SheetEditor() {
   const toast = useToast();
   const onError = useCallback((msg: string) => toast(msg, 'error'), [toast]);
   const { doc, run } = useBudget(onError);
@@ -335,8 +336,8 @@ export function SheetEditor({ modeSwitch }: { modeSwitch: ReactNode }) {
 
   return (
     <main className="mx-auto flex max-w-[1400px] flex-col gap-5 px-4 py-6 sm:px-6">
-      <MetaHeader doc={doc} modeSwitch={modeSwitch} onSave={(m) => run(() => budgetStore.updateMeta(m))}>
-        <button type="button" className="btn-secondary" onClick={() => downloadCsv(doc.items, 'all')} disabled={!doc.items.length}>
+      <MetaHeader doc={doc} onSave={(m) => run(() => budgetStore.updateMeta(m))}>
+        <button type="button" className="btn-petal" onClick={() => downloadCsv(doc.items, 'all')} disabled={!doc.items.length}>
           예산안 내려받기
         </button>
       </MetaHeader>
@@ -353,7 +354,7 @@ export function SheetEditor({ modeSwitch }: { modeSwitch: ReactNode }) {
               aria-selected={stage === s.id}
               onClick={() => setStage(s.id)}
               className={`rounded-full border px-4 py-1.5 text-sm font-semibold transition ${
-                stage === s.id ? 'border-brand bg-brand-50 text-brand' : 'border-line bg-white text-ink-sub hover:text-ink'
+                stage === s.id ? 'border-night bg-night text-brand-100 shadow-card' : 'border-line bg-white text-ink-sub hover:border-petal-300 hover:text-ink'
               }`}
             >
               {s.id}
@@ -520,10 +521,9 @@ export function SheetEditor({ modeSwitch }: { modeSwitch: ReactNode }) {
 
 /* ───────── 상단: 제목·기구 이름 바로 고치기 ───────── */
 function MetaHeader({
-  doc, modeSwitch, onSave, children,
+  doc, onSave, children,
 }: {
   doc: BudgetDocument;
-  modeSwitch: ReactNode;
   onSave: (m: { title?: string; orgName?: string }) => void;
   children: ReactNode;
 }) {
@@ -531,34 +531,40 @@ function MetaHeader({
   const [org, setOrg] = useState(doc.meta.orgName);
   useEffect(() => setTitle(doc.meta.title), [doc.meta.title]);
   useEffect(() => setOrg(doc.meta.orgName), [doc.meta.orgName]);
+  const field =
+    'rounded-lg border border-transparent bg-transparent px-1.5 hover:border-white/20 focus:border-petal focus:bg-white/5 focus:outline-none';
   return (
-    <header className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
-      <div className="min-w-0 flex-1">
-        <input
-          aria-label="문서 제목"
-          className="-ml-1 w-full rounded-md border border-transparent bg-transparent px-1 text-2xl font-bold text-ink hover:border-line focus:border-brand focus:outline-none sm:text-3xl"
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-          onBlur={() => title.trim() && title !== doc.meta.title && onSave({ title: title.trim() })}
-          onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
-        />
-        <label className="mt-1 flex items-center gap-2 text-sm">
-          <span className="shrink-0 text-ink-sub">서류에 찍히는 기구 이름</span>
+    <NightCard className="px-5 py-5 sm:px-7 sm:py-6">
+      <header className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <div className="min-w-0 flex-1">
+          <p className="mb-1 px-1.5 text-xs font-semibold text-petal-300">작성 중 · 고치면 바로 저장됩니다</p>
           <input
-            className="min-w-0 flex-1 rounded-md border border-transparent bg-transparent px-1 py-0.5 font-medium text-ink hover:border-line focus:border-brand focus:outline-none"
-            value={org}
-            onChange={(e) => setOrg(e.target.value)}
-            onBlur={() => org.trim() && org !== doc.meta.orgName && onSave({ orgName: org.trim() })}
+            aria-label="문서 제목"
+            className={`${field} -ml-1.5 w-full font-display text-2xl text-[#F9D7E7] sm:text-[2rem] sm:leading-tight`}
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            onBlur={() => title.trim() && title !== doc.meta.title && onSave({ title: title.trim() })}
             onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
           />
-        </label>
-      </div>
-      <div className="flex flex-wrap items-center gap-2">
-        {modeSwitch}
-        <span className="num px-1 text-sm text-ink-sub">v{doc.meta.version} 저장됨</span>
-        {children}
-      </div>
-    </header>
+          <label className="mt-1.5 flex items-center gap-2 text-sm">
+            <span className="shrink-0 pl-0.5 text-brand-100/70">서류에 찍히는 기구 이름</span>
+            <input
+              className={`${field} min-w-0 flex-1 py-0.5 font-semibold text-brand-100`}
+              value={org}
+              onChange={(e) => setOrg(e.target.value)}
+              onBlur={() => org.trim() && org !== doc.meta.orgName && onSave({ orgName: org.trim() })}
+              onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
+            />
+          </label>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="num inline-flex items-center gap-1.5 px-1 text-sm text-brand-100/70">
+            <span className="h-2 w-2 rounded-full bg-petal" aria-hidden />v{doc.meta.version} 저장됨
+          </span>
+          {children}
+        </div>
+      </header>
+    </NightCard>
   );
 }
 

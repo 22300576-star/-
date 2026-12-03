@@ -1,7 +1,8 @@
 'use client';
 
 import { FileClock, Info } from 'lucide-react';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useState } from 'react';
+import { Logo, NightCard } from './brand/Brand';
 import { budgetStore, decodeShareHash, DEFAULT_SHARE_ID, STORAGE_KEY } from '@/lib/budgetStore';
 import { isEmptyDocument } from '@/lib/emptyDoc';
 import type { BudgetDocument } from '@/lib/types';
@@ -18,7 +19,7 @@ function hasLocalData(): boolean {
   }
 }
 
-export function PublicView({ shareId, modeSwitch, onEdit }: { shareId: string; modeSwitch?: ReactNode; onEdit?: () => void }) {
+export function PublicView({ shareId, onEdit }: { shareId: string; onEdit?: () => void }) {
   const [state, setState] = useState<State>({ status: 'loading' });
 
   useEffect(() => {
@@ -70,10 +71,12 @@ export function PublicView({ shareId, modeSwitch, onEdit }: { shareId: string; m
 
   if (state.status === 'empty' || state.status === 'notfound') {
     return (
-      <main className="mx-auto flex min-h-screen max-w-md flex-col items-center justify-center gap-4 px-4 text-center">
-        {modeSwitch}
-        <FileClock className="h-10 w-10 text-ink-mute" aria-hidden />
-        <h1 className="text-xl font-bold">{state.status === 'empty' ? '아직 작성된 예결산안이 없습니다' : '공유 링크를 열 수 없습니다'}</h1>
+      <main className="mx-auto flex min-h-[calc(100vh-64px)] max-w-md flex-col items-center justify-center gap-4 px-4 py-10 text-center">
+        <NightCard className="w-full px-6 py-8">
+          <Logo size="lg" className="mx-auto w-[220px]" />
+        </NightCard>
+        <FileClock className="mt-2 h-8 w-8 text-petal" aria-hidden />
+        <h1 className="text-2xl text-ink">{state.status === 'empty' ? '아직 작성된 예결산안이 없습니다' : '공유 링크를 열 수 없습니다'}</h1>
         <p className="text-sm leading-relaxed text-ink-sub">
           {onEdit ? '작성 화면에서 수입과 지출을 적으면 여기서 공개용 화면으로 볼 수 있습니다.' : '링크가 잘렸을 수 있습니다. 공유 링크를 처음부터 끝까지 다시 복사해 열어 주세요.'}
         </p>
@@ -84,7 +87,7 @@ export function PublicView({ shareId, modeSwitch, onEdit }: { shareId: string; m
 
   const banner =
     state.source === 'hash' ? (
-      <div className="no-print flex items-start gap-2 rounded-xl bg-brand-50 px-4 py-3 text-sm text-brand ring-1 ring-inset ring-brand-100" role="note">
+      <div className="no-print flex items-start gap-2 rounded-xl bg-brand-50 px-4 py-3 text-sm text-brand ring-1 ring-inset ring-petal-200" role="note">
         <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
         <span>공유 링크에 담긴 시점의 내용입니다(v{state.doc.meta.version}). 영수증 사진 원본은 작성한 기기에만 있습니다.</span>
       </div>
@@ -94,7 +97,6 @@ export function PublicView({ shareId, modeSwitch, onEdit }: { shareId: string; m
     <BudgetDashboard
       doc={state.doc}
       mode="public"
-      headerActions={modeSwitch}
       top={banner}
       footer={
         <footer className="border-t border-line pt-6 text-center text-xs leading-relaxed text-ink-sub">

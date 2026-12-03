@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { DEFAULT_SHARE_ID } from '@/lib/budgetStore';
 import { SheetEditor } from './editor/SheetEditor';
 import { PublicView } from './PublicView';
+import { SiteBar } from './brand/Brand';
 
 type Mode = 'edit' | 'view';
 
@@ -44,10 +45,16 @@ export function BudgetApp() {
 
   if (!state) return null;
 
-  if (state.snapshot) return <PublicView shareId={state.shareId} />;
+  if (state.snapshot)
+    return (
+      <>
+        <SiteBar />
+        <PublicView shareId={state.shareId} />
+      </>
+    );
 
   const modeSwitch = (
-    <div className="no-print inline-flex rounded-lg border border-line bg-white p-0.5 text-sm" role="tablist" aria-label="화면 전환">
+    <div className="no-print inline-flex shrink-0 rounded-xl border border-white/15 bg-white/5 p-0.5 text-sm" role="tablist" aria-label="화면 전환">
       {([
         ['edit', '작성', PencilLine],
         ['view', '보기', Eye],
@@ -58,8 +65,8 @@ export function BudgetApp() {
           role="tab"
           aria-selected={state.mode === m}
           onClick={() => state.mode !== m && setMode(m)}
-          className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-md px-3 font-semibold transition ${
-            state.mode === m ? 'bg-brand text-white' : 'text-ink-sub hover:text-ink'
+          className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-lg px-3 font-semibold transition ${
+            state.mode === m ? 'bg-petal text-night' : 'text-brand-100/80 hover:text-white'
           }`}
         >
           <Icon className="h-4 w-4" aria-hidden /> {label}
@@ -68,8 +75,10 @@ export function BudgetApp() {
     </div>
   );
 
-  if (state.mode === 'view') {
-    return <PublicView shareId={state.shareId} modeSwitch={modeSwitch} onEdit={() => setMode('edit')} />;
-  }
-  return <SheetEditor modeSwitch={modeSwitch} />;
+  return (
+    <>
+      <SiteBar right={modeSwitch} />
+      {state.mode === 'view' ? <PublicView shareId={state.shareId} onEdit={() => setMode('edit')} /> : <SheetEditor />}
+    </>
+  );
 }

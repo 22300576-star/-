@@ -1,29 +1,40 @@
 @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
+@import url('https://fonts.googleapis.com/css2?family=Jua&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --bg: #f8fafc;
+  --bg: #f8f4f9;
   --card: #ffffff;
-  --line: #e2e8f0;
-  --brand: #003876;
+  --line: #e6dfec;
+  --brand: #1b2144;
+  --petal: #e88ebb;
   color-scheme: light;
 }
 
 html { -webkit-text-size-adjust: 100%; }
 body {
   background: var(--bg);
-  color: #0f172a;
+  color: #1b2144;
   font-family: 'Pretendard Variable', Pretendard, system-ui, -apple-system, sans-serif;
   word-break: keep-all;
 }
 
+/* 제목은 표지의 둥근 글씨 느낌으로 (Jua는 굵기가 하나라 가짜 굵게를 막는다) */
+h1, h2, .font-display {
+  font-family: 'Jua', 'Pretendard Variable', Pretendard, system-ui, sans-serif;
+  font-synthesis: none;
+  letter-spacing: 0;
+}
+
 @layer components {
   .num { font-variant-numeric: tabular-nums; }
-  .card { @apply rounded-xl border border-line bg-white shadow-card; }
+  .card { @apply rounded-2xl border border-line bg-white shadow-card; }
   .btn { @apply inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg px-3.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50; }
-  .btn-primary { @apply btn bg-brand text-white hover:bg-brand-700; }
+  .btn-primary { @apply btn bg-brand text-brand-100 hover:bg-brand-700; }
+  .btn-petal { @apply btn bg-petal text-night hover:bg-petal-600 hover:text-white; }
+  .btn-on-night { @apply btn border border-white/15 bg-white/5 text-brand-100 hover:bg-white/10 focus-visible:ring-petal focus-visible:ring-offset-night; }
   .btn-secondary { @apply btn border border-line bg-white text-ink hover:bg-slate-50; }
   .btn-ghost { @apply btn text-ink-sub hover:bg-slate-100 hover:text-ink; }
   .btn-danger { @apply btn bg-red-600 text-white hover:bg-red-700; }
@@ -39,7 +50,7 @@ body {
 .scrollbar-none { scrollbar-width: none; }
 .scrollbar-none::-webkit-scrollbar { display: none; }
 
-@keyframes flash { 0%, 100% { background-color: transparent; } 30% { background-color: #fef3c7; } }
+@keyframes flash { 0%, 100% { background-color: transparent; } 30% { background-color: #fbf0f6; } }
 .row-flash { animation: flash 1.6s ease-in-out 1; }
 
 .print-only { display: none; }
@@ -47,6 +58,8 @@ body {
 @media print {
   @page { size: A4 portrait; margin: 12mm; }
   html, body { background: #fff !important; }
+  .night-print { background: #fff !important; color: #1b2144 !important; }
+  .night-print * { color: #1b2144 !important; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .no-print { display: none !important; }
   .print-only { display: block !important; }

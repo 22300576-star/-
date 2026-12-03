@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description: '2027 한스트 6개 팀의 예산 편성, 지출 집행, 영수증 증빙, 결산 공개',
 };
 
-export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#003876' };
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#1B2144' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
