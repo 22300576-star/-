@@ -40,7 +40,6 @@ export const DEFAULT_SHARE_ID = 'hanst-2027';
 export const STORAGE_KEY = 'hanst-budget:v2:doc';
 /** 예전 버전(더미 데이터가 들어 있던 저장소). 로드 시 지운다 */
 const LEGACY_KEYS = ['hanst-budget:v1:doc'];
-export const ADMIN_SESSION_KEY = 'hanst-budget:admin';
 
 export class StoreError extends Error {
   constructor(

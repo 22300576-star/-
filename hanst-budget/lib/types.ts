@@ -4,6 +4,8 @@ export type PaymentMethod = '공용카드' | '계좌이체' | '개인선결제';
 export type StoredStatus = '예산편성' | '지출대기' | '영수증검토' | '정산완료';
 export type ItemStatus = StoredStatus | '예산초과';
 export type Stage = '예산안' | '결산안';
+/** 작성 화면 단계 */
+export type SheetStage = '예산안' | '추가경정안' | '결산안';
 export type IncomeGwan = '이월금' | '학생경비' | '사업 수익금' | '교비 지원금';
 
 export const FUNDS: Fund[] = ['학생회비', '비학생회비'];
@@ -29,13 +31,22 @@ export interface IncomeItem {
   actualAmount: number | null;
   basis: string;
   note: string;
+  /** 어느 팀 시트에 적은 수입인지 (없으면 본부팀) */
+  teamId?: TeamId;
+  /** 추가경정 금액 (null/없음 = 예산안 금액 유지) */
+  revisedAmount?: number | null;
 }
 
 export interface BudgetItem {
   id: string;
   teamId: TeamId;
   hang: string;
+  /** 장 (항을 고르기 전에 장만 먼저 고른 경우 보관) */
+  jang?: string;
+  /** 관 = 사업명. 같은 팀·같은 사업명끼리 한 묶음 */
   name: string;
+  /** 산출근거 (예: 상품권 5,000 × 5 + 배달 100,000) */
+  basis?: string;
   vendor: string;
   fund: Fund;
   unitPrice: number;

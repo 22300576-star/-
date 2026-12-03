@@ -1,11 +1,11 @@
-import type { Metadata } from 'next';
-import { PublicView } from '@/components/PublicView';
+'use client';
 
-export const metadata: Metadata = {
-  title: '2027 한동대학교 한스트(HanST) 예결산안 · 공개',
-  robots: { index: false },
-};
+import { useEffect } from 'react';
 
-export default function SharePage({ params }: { params: { shareId: string } }) {
-  return <PublicView shareId={decodeURIComponent(params.shareId)} />;
+/** 예전 공유 주소(/s/{id}#d=…) → /?s={id}&mode=view#d=… (해시는 서버로 오지 않아 브라우저에서 옮긴다) */
+export default function LegacyShareRedirect({ params }: { params: { shareId: string } }) {
+  useEffect(() => {
+    window.location.replace(`/?s=${encodeURIComponent(decodeURIComponent(params.shareId))}&mode=view${window.location.hash}`);
+  }, [params.shareId]);
+  return null;
 }

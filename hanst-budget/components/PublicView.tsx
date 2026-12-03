@@ -1,8 +1,7 @@
 'use client';
 
-import { AlertCircle, FileClock, Info } from 'lucide-react';
-import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { FileClock, Info } from 'lucide-react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { budgetStore, decodeShareHash, DEFAULT_SHARE_ID, STORAGE_KEY } from '@/lib/budgetStore';
 import { isEmptyDocument } from '@/lib/emptyDoc';
 import type { BudgetDocument } from '@/lib/types';
@@ -19,7 +18,7 @@ function hasLocalData(): boolean {
   }
 }
 
-export function PublicView({ shareId }: { shareId: string }) {
+export function PublicView({ shareId, modeSwitch, onEdit }: { shareId: string; modeSwitch?: ReactNode; onEdit?: () => void }) {
   const [state, setState] = useState<State>({ status: 'loading' });
 
   useEffect(() => {
@@ -69,30 +68,16 @@ export function PublicView({ shareId }: { shareId: string }) {
     );
   }
 
-  if (state.status === 'empty') {
+  if (state.status === 'empty' || state.status === 'notfound') {
     return (
       <main className="mx-auto flex min-h-screen max-w-md flex-col items-center justify-center gap-4 px-4 text-center">
+        {modeSwitch}
         <FileClock className="h-10 w-10 text-ink-mute" aria-hidden />
-        <h1 className="text-xl font-bold">아직 공개된 예결산안이 없습니다</h1>
+        <h1 className="text-xl font-bold">{state.status === 'empty' ? '아직 작성된 예결산안이 없습니다' : '공유 링크를 열 수 없습니다'}</h1>
         <p className="text-sm leading-relaxed text-ink-sub">
-          기획운영팀이 예결산안을 작성하면 공유 링크로 공개됩니다.
-          <br />
-          관리자에게 &lsquo;데이터 포함 공유 링크&rsquo;를 받아 열어 주세요.
+          {onEdit ? '작성 화면에서 수입과 지출을 적으면 여기서 공개용 화면으로 볼 수 있습니다.' : '링크가 잘렸을 수 있습니다. 공유 링크를 처음부터 끝까지 다시 복사해 열어 주세요.'}
         </p>
-        <Link href="/" className="btn-secondary">처음으로</Link>
-      </main>
-    );
-  }
-
-  if (state.status === 'notfound') {
-    return (
-      <main className="mx-auto flex min-h-screen max-w-md flex-col items-center justify-center gap-4 px-4 text-center">
-        <AlertCircle className="h-10 w-10 text-ink-mute" aria-hidden />
-        <h1 className="text-xl font-bold">존재하지 않는 공유 링크입니다</h1>
-        <p className="text-sm text-ink-sub">
-          링크 주소(<span className="num font-semibold text-ink">{shareId}</span>)를 다시 확인해 주세요. 관리자에게 &lsquo;데이터 포함 링크&rsquo;를 요청하면 어느 기기에서나 열람할 수 있습니다.
-        </p>
-        <Link href={`/s/${DEFAULT_SHARE_ID}`} className="btn-primary">기본 공개 예결산안 보기</Link>
+        {onEdit && <button type="button" className="btn-primary" onClick={onEdit}>작성하러 가기</button>}
       </main>
     );
   }
@@ -101,7 +86,7 @@ export function PublicView({ shareId }: { shareId: string }) {
     state.source === 'hash' ? (
       <div className="no-print flex items-start gap-2 rounded-xl bg-brand-50 px-4 py-3 text-sm text-brand ring-1 ring-inset ring-brand-100" role="note">
         <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
-        <span>공유 링크에 담긴 시점의 데이터입니다(v{state.doc.meta.version}). 이미지 영수증 원본은 관리자 기기에만 저장되어 있습니다.</span>
+        <span>공유 링크에 담긴 시점의 내용입니다(v{state.doc.meta.version}). 영수증 사진 원본은 작성한 기기에만 있습니다.</span>
       </div>
     ) : null;
 
@@ -109,10 +94,11 @@ export function PublicView({ shareId }: { shareId: string }) {
     <BudgetDashboard
       doc={state.doc}
       mode="public"
+      headerActions={modeSwitch}
       top={banner}
       footer={
         <footer className="border-t border-line pt-6 text-center text-xs leading-relaxed text-ink-sub">
-          본 자료는 2027 한스트 기획운영팀이 작성·공개합니다. 문의: 기획운영팀
+          본 자료는 {state.doc.meta.orgName}이(가) 작성·공개합니다.
           <br />
           <span className="num">공유 ID {shareId}</span>
         </footer>

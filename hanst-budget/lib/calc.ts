@@ -43,7 +43,9 @@ export function suggestStatus(
   return hasReceipt ? '영수증검토' : '지출대기';
 }
 
-export function basisText(item: Pick<BudgetItem, 'unitPrice' | 'quantity' | 'unitLabel'>): string {
+export function basisText(item: Pick<BudgetItem, 'unitPrice' | 'quantity' | 'unitLabel' | 'basis'>): string {
+  if (item.basis?.trim()) return item.basis.trim();
+  if (item.quantity === 1) return `${new Intl.NumberFormat('ko-KR').format(item.unitPrice)}원`;
   const nf = new Intl.NumberFormat('ko-KR');
   return `${nf.format(item.unitPrice)}원 × ${nf.format(item.quantity)}${item.unitLabel || ''} = ${nf.format(
     item.unitPrice * item.quantity,
@@ -82,8 +84,11 @@ export interface TeamSummary {
   byFund: Record<Fund, number>;
 }
 
+/** 팀 배정액. 따로 배정하지 않았으면(0원) 그 팀이 편성한 합계를 예산으로 본다 */
 export function allocationOf(doc: BudgetDocument, teamId: TeamId): number {
-  return doc.allocations.find((a) => a.teamId === teamId)?.amount ?? 0;
+  const a = doc.allocations.find((x) => x.teamId === teamId)?.amount ?? 0;
+  if (a > 0) return a;
+  return doc.items.filter((i) => i.teamId === teamId).reduce((s, i) => s + confirmedBudget(i), 0);
 }
 
 export function rateOf(actual: number, base: number): number {
@@ -122,7 +127,7 @@ export interface Kpi {
 }
 
 export function kpiOf(doc: BudgetDocument): Kpi {
-  const totalBudget = doc.allocations.reduce((s, a) => s + a.amount, 0);
+  const totalBudget = TEAMS.reduce((s, t) => s + allocationOf(doc, t.id), 0);
   const totalActual = doc.items.reduce((s, i) => s + actualOf(i), 0);
   return {
     totalBudget,
@@ -334,11 +339,11 @@ export function auditDocument(doc: BudgetDocument): AuditIssue[] {
   const issues: AuditIssue[] = [];
   const nf = new Intl.NumberFormat('ko-KR');
 
-  const incomplete = doc.items.filter((i) => !i.hang || !i.name.trim() || i.unitPrice <= 0);
+  const incomplete = doc.items.filter((i) => !i.hang || !i.name.trim() || i.budgetAmount <= 0);
   if (incomplete.length)
     issues.push({
       kind: '입력 누락',
-      message: `비목·항목명·단가 중 비어 있는 항목이 ${incomplete.length}건 있습니다.`,
+      message: `사업명·항·금액 중 비어 있는 줄이 ${incomplete.length}개 있습니다.`,
       detail: incomplete.map((i) => i.name.trim() || '(이름 없음)').join(' / '),
       itemIds: incomplete.map((i) => i.id),
       teamId: incomplete[0]?.teamId,
