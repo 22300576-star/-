@@ -1,0 +1,312 @@
+<title>생명과학 기말 대비 노트 사본</title>
+<meta name="claude:search" content="생활 속의 생명과학 TA 세션 자료를 정리한 기말고사 대비 학습 페이지. 체세포 핵이식(SCNT) 과정 도해, 주제별 핵심 요약과 비교표, 헷갈리는 포인트 해설, 단답형·서술형 중심의 연습문제(객관식·OX 일부 포함)를 풀고 채점할 수 있다. 클로닝, 줄기세포, 생물학적 정화를 다루는 시험 공부 노트이자 문제집.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday — 시험 직전 공부 노트, 차분하고 또렷하게
+   IDEA 생명과학과 실험 노트: 슬라이드의 진홍 띠 + 배양접시 색(한천 살구빛)
+   PICTURE SCNT 공정도: 난자 탈핵 → 핵 이식 → 배반포 → 생리적/치료적 두 갈래
+   COLOUR 흰 바탕, 먹색, 진홍(주), 한천 살구(보조), 줄기세포 초록(강조)
+   TYPE IBM Plex Sans KR 700 + 400
+   LAYOUT 상단 진홍 띠에 제목·목차, 바로 아래 전폭 도해, 이어 요약→해설→문제. 폰에서는 도해가 세로로 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141012);--ink:light-dark(#1b1416,#f1e9ea);--mut:light-dark(#6b5c60,#b3a3a7);--red:light-dark(#a8121d,#ff5a64);--redbg:light-dark(#a8121d,#5a0c12);--agar:light-dark(#fbeede,#2a1f18);--agar2:light-dark(#f0cfa8,#6b4a2c);--grn:light-dark(#137a4b,#4fd18e);--line:light-dark(#eadfe0,#3a2e31);--card:light-dark(#fffaf6,#1d1719);--ok:light-dark(#e3f4ea,#12321f);--bad:light-dark(#fbe3e3,#3e1418)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans KR","Noto Sans KR",system-ui,sans-serif;overflow-x:clip;margin:0;word-break:keep-all}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1180px;margin:0 auto}
+header.band{background:var(--redbg);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.2rem);padding-bottom:1.6rem}
+header h1{font-size:clamp(30px,4.6vw,46px);line-height:1.12;letter-spacing:-.02em;margin:0 0 .4rem}
+header p{margin:0;opacity:.9;max-width:60ch}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+nav a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:7px 16px;font-weight:500;font-size:15px}
+nav a:hover{background:rgba(255,255,255,.15)}
+.figband{background:var(--agar);padding-block:20px}
+.fig{position:relative;height:380px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--agar);stroke-width:4px;font-family:inherit}
+.cap{color:var(--mut);font-size:14px;margin:6px 0 0}
+h2{font-size:clamp(26px,3vw,34px);letter-spacing:-.02em;line-height:1.2;margin:0 0 6px}
+h2+.lead{color:var(--mut);margin:0 0 22px}
+h3{font-size:19px;margin:0 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.card h3 .no{color:var(--red);margin-right:6px}
+.card ul{margin:0;padding-left:18px}.card li{margin:3px 0}
+b.k{color:var(--red)}
+.scroll{overflow-x:auto;margin:22px 0 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+thead th{border-bottom:2px solid var(--red);font-size:14px}
+tbody th{white-space:nowrap;color:var(--mut);font-weight:500}
+.tables{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:8px 28px}
+.tables h3{margin-top:26px}
+.alt{background:var(--agar)}
+.trap{border-left:4px solid var(--red);padding:10px 16px;margin:0 0 12px;background:var(--card);border-radius:0 8px 8px 0}
+.trap b{display:block;margin-bottom:2px}
+.deep{border-left-color:var(--grn)}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:4px;padding:0 7px;margin-right:6px;background:var(--grn);color:#fff;vertical-align:2px}
+.flow{counter-reset:s;list-style:none;padding:0;margin:0}
+.flow li{counter-increment:s;position:relative;padding:0 0 14px 42px}
+.flow li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.qbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 18px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:10px 0;z-index:2;border-bottom:1px solid var(--line)}
+.qbar select,.qbar button,.q button,.q input{font:inherit;font-size:16px}
+.qbar select{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-height:44px}
+.btn{border:1px solid var(--red);background:transparent;color:var(--red);border-radius:8px;padding:8px 14px;cursor:pointer;min-height:44px;font-weight:500}
+.btn.solid{background:var(--red);color:#fff}
+.score{margin-left:auto;font-weight:700;white-space:nowrap}
+.meter{height:6px;background:var(--line);border-radius:3px;overflow:hidden;flex-basis:100%}
+.meter i{display:block;height:100%;background:var(--grn);width:0;transition:width .3s}
+.q{border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:0 0 12px;background:var(--card)}
+.q .meta{font-size:13px;color:var(--mut);margin-bottom:4px}
+.q .meta span{color:var(--red);font-weight:700}
+.q p.t{margin:0 0 10px;font-weight:500;font-size:17px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:10px 12px;cursor:pointer;min-height:44px}
+.opt:hover{border-color:var(--red)}
+.opt.ok{background:var(--ok);border-color:var(--grn)}
+.opt.no{background:var(--bad);border-color:var(--red)}
+.ox{display:flex;gap:10px}.ox .opt{flex:1;text-align:center;font-size:20px;font-weight:700}
+.ta{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);resize:vertical}
+.cnt{font-size:13px;color:var(--mut);text-align:right;margin-top:4px}
+.fill{display:flex;gap:8px;flex-wrap:wrap}.fill input{flex:1 1 180px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+.exp{margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--agar);font-size:15px}
+.exp .res{font-weight:700;margin-right:6px}
+.res.o{color:var(--grn)}.res.x{color:var(--red)}
+.chk label{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+.chk input{width:20px;height:20px;margin-top:3px;flex:none}
+.model{white-space:pre-line}
+footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:700px){.fig{height:660px}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}tbody th{white-space:normal}.score{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.meter i{transition:none}}
+</style>
+
+<header class="band"><div class="in">
+<h1>생활 속의 생명과학<br>기말고사 대비 노트</h1>
+<p>26년도 2학기 TA 세션(12.10) 자료 정리. 환경정화와 미생물, 클로닝과 SCNT, 줄기세포, 생리적·치료적 클로닝.</p>
+<nav><a href="#summary">핵심 요약</a><a href="#guide">해설</a><a href="#quiz">연습문제 34</a></nav>
+</div></header>
+
+<section class="figband"><div class="in" style="padding-left:max(5vw,16px);padding-right:max(5vw,16px)">
+<div class="fig" id="fig" role="img" aria-label="SCNT 공정도: 탈핵 난자에 체세포 핵을 이식해 배반포를 만들고, 자궁에 이식하면 생리적 클로닝, 내세포괴에서 줄기세포를 얻으면 치료적 클로닝"><svg id="svg"></svg></div>
+<p class="cap">한 장으로 보는 시험 범위: SCNT까지는 공통, 배반포 이후 목표에 따라 두 갈래로 나뉜다.</p>
+</div></section>
+
+<section class="band" id="summary"><div class="in">
+<h2>핵심 요약</h2><p class="lead">슬라이드 순서대로 9개 주제. 빨간 글씨가 시험에 나올 확률이 높은 키워드.</p>
+<div class="grid" id="cards"></div>
+<div class="tables">
+<div><h3>유성생식과 무성생식</h3><div class="scroll"><table><thead><tr><th></th><th>유성생식</th><th>무성생식</th></tr></thead><tbody>
+<tr><th>부모</th><td>2명 (정자 + 난자)</td><td>1명</td></tr>
+<tr><th>DNA</th><td>부모 DNA가 50:50으로 섞임, 새로운 조합</td><td>부모와 유전적으로 동일</td></tr>
+<tr><th>예</th><td>대부분의 동물</td><td>식물의 가지, 세균 분열</td></tr>
+<tr><th>클론</th><td>자연적으로 불가능</td><td>자연적인 클론 생성 가능</td></tr></tbody></table></div></div>
+<div><h3>배아와 태아</h3><div class="scroll"><table><thead><tr><th></th><th>배아 (Embryo)</th><th>태아 (Fetus)</th></tr></thead><tbody>
+<tr><th>시기</th><td>수정 후 분열 시작 ~ 임신 약 8주</td><td>8주 이후</td></tr>
+<tr><th>상태</th><td>기관 형성 전, 세포 덩어리</td><td>기관 형성 후 성장·성숙</td></tr>
+<tr><th>클로닝</th><td>SCNT·줄기세포 추출의 대상 (배반포)</td><td>생리적 클로닝에서 임신 유지 단계</td></tr></tbody></table></div></div>
+<div><h3>클로닝의 세 종류</h3><div class="scroll"><table><thead><tr><th>종류</th><th>무엇을 복제</th><th>기술·예</th></tr></thead><tbody>
+<tr><th>유전자</th><td>특정 DNA 조각의 사본 여러 개</td><td>재조합 DNA, 플라스미드, 제한효소</td></tr>
+<tr><th>세포</th><td>한 세포가 분열한 동일 세포 집단</td><td>단일 세포에서 배양한 균주</td></tr>
+<tr><th>유기체(개체)</th><td>한 동물과 유전적으로 동일한 개체</td><td>복제양 돌리 (SCNT)</td></tr></tbody></table></div></div>
+<div><h3>배아줄기세포와 성체줄기세포</h3><div class="scroll"><table><thead><tr><th></th><th>배아줄기세포</th><th>성체줄기세포</th></tr></thead><tbody>
+<tr><th>기원</th><td>배반포의 내세포괴(ICM)</td><td>다 자란 몸의 조직 (피부·골수 등)</td></tr>
+<tr><th>분화능</th><td>다능성: 몸의 거의 모든 세포</td><td>특정 조직 범위로 제한</td></tr>
+<tr><th>역할</th><td>발달 초기 모든 조직·장기의 기초 재료</td><td>손상·노화 세포 대체, 조직 재생, 상처 치유</td></tr></tbody></table></div></div>
+</div>
+<h3 style="margin-top:30px">생리적 클로닝과 치료적 클로닝</h3>
+<div class="scroll"><table><thead><tr><th></th><th>생리적(생식적) 클로닝</th><th>치료적 클로닝</th></tr></thead><tbody>
+<tr><th>목표</th><td>DNA가 동일한 <b class="k">개체</b> 전체를 만든다</td><td>환자 DNA를 가진 <b class="k">배아줄기세포</b>를 만든다</td></tr>
+<tr><th>공통 출발</th><td colspan="2">SCNT: 탈핵 난자 + 체세포 핵 → 클론 배아 → 배반포</td></tr>
+<tr><th>이후 단계</th><td>배아를 자궁에 이식 → 임신 유지 → 출생</td><td>배반포의 ICM에서 줄기세포 추출 → 필요한 세포로 분화</td></tr>
+<tr><th>결과</th><td>유전적으로 동일한 개체 (예: 돌리)</td><td>면역 거부 없는 환자 맞춤 세포·조직</td></tr>
+<tr><th>활용</th><td>우수 형질 가축, 멸종위기 동물 보존, 연구용 동물</td><td>죽은 세포·손상 장기를 대체하는 줄기세포 치료</td></tr>
+<tr><th>인간 적용</th><td>윤리적으로 금지 대상 ("했다간 난리")</td><td>배아 파괴·난자 확보 문제로 논쟁</td></tr></tbody></table></div>
+</div></section>
+
+<section class="band alt" id="guide"><div class="in">
+<h2>해설</h2><p class="lead">자료의 흐름을 한 줄 논리로 잇고, 시험에서 헷갈리기 쉬운 지점을 짚는다.</p>
+<div class="two">
+<div><h3>흐름으로 이해하기</h3><ol class="flow">
+<li><b>왜 미생물부터?</b> 환경 정화에는 물리·화학적 방법과 생물학적 방법이 있다. 후자는 미생물·식물·효소가 오염물질을 무독성·저독성으로 바꾸는 방식이라 친환경적이고 지속 가능하다. 쓸 만한 미생물을 찾으려면 분리 → 동정 → 스크리닝을 거친다.</li>
+<li><b>유용한 생물을 '똑같이' 늘리고 싶다.</b> 이것이 클로닝이다. 무성생식 생물은 자연적으로 클론을 만들지만, 동물은 유성생식이라 정자가 관여하는 순간 새 DNA 조합이 생긴다.</li>
+<li><b>그래서 정자 없이 배아를 만든다.</b> SCNT: 난자의 핵을 빼고(난자 제공자의 핵 유전정보 0%), 복제할 개체의 체세포 핵을 넣는다. 난자는 수정된 것으로 인식해 분열하고, 배반포까지 자란다.</li>
+<li><b>이 배아를 어디에 쓰나?</b> 자궁에 넣어 출산까지 가면 생리적 클로닝(돌리). 배반포의 내세포괴에서 줄기세포를 꺼내면 치료적 클로닝.</li>
+<li><b>왜 하필 배아줄기세포인가?</b> 성체줄기세포는 정해진 조직으로만 분화한다. 심장·뇌·간을 모두 만들려면 다능성 배아줄기세포가 필요하다.</li>
+<li><b>왜 하필 환자 DNA인가?</b> 남의 배아에서 얻은 줄기세포는 DNA가 달라 면역계가 공격한다. 환자 체세포 핵으로 SCNT를 하면 거부반응이 없다.</li>
+</ol></div>
+<div><h3>헷갈리는 포인트</h3>
+<div class="trap"><b>'생리적 클로닝' = 생식적(번식적) 클로닝</b>TA 자료는 '생리적'이라고 쓰지만 교과서·논문에서는 보통 생식적 클로닝(reproductive cloning)이라 한다. 답안에는 "생리적(생식적) 클로닝"처럼 함께 써 두면 안전하다.</div>
+<div class="trap"><b>공통 단계와 갈림길</b>두 클로닝 모두 SCNT와 배반포 형성까지 같다. 차이는 그 다음: 자궁 이식(개체) vs ICM 추출(세포).</div>
+<div class="trap"><b>'100% 동일'의 범위</b>클론 배아의 <i>핵</i> DNA는 체세포 공여자와 같다. 다만 미토콘드리아 DNA는 난자 세포질에서 오므로 난자 제공자 것이다. 서술형에서 "핵 유전정보가 동일"이라고 쓰면 정확하다.</div>
+<div class="trap"><b>배아 vs 배반포 vs 태아</b>배반포(blastocyst)는 배아 초기의 한 단계로, 안쪽 세포 덩어리가 ICM이다. 태아는 8주 이후 기관이 생긴 뒤를 말한다.</div>
+<div class="trap"><b>클로닝 3종 구분</b>플라스미드·제한효소가 나오면 유전자 클로닝, 균주 배양은 세포 클로닝, 돌리는 개체 클로닝. 이번 범위의 SCNT는 세포와 개체 사이에 걸쳐 있다.</div>
+<div class="trap deep"><b><span class="tag">심화</span>교재 범위 밖 배경지식</b>돌리는 1996년 영국 로슬린 연구소(이언 윌머트 팀)에서 6살 양의 젖샘 세포 핵으로 태어났고, 수백 번의 시도 끝에 얻은 한 마리였다. 2006년 야마나카 신야는 체세포에 몇 가지 유전자를 넣어 배아 없이 다능성 세포(iPS 세포)를 만들어, 배아 파괴 없이 환자 맞춤 줄기세포를 얻는 길을 열었다(2012 노벨상).</div>
+</div></div>
+</div></section>
+
+<section class="band" id="quiz"><div class="in">
+<h2>연습문제</h2><p class="lead">단답형·서술형 중심 연습문제. 단답형은 핵심어를 직접 써서 채점하고, 서술형은 답안을 먼저 써 본 뒤 모범답안과 비교한다.</p>
+<div class="qbar">
+<select id="ftopic" aria-label="주제"><option value="">전체 주제</option></select>
+<select id="ftype" aria-label="유형"><option value="">전체 유형</option><option value="mc">객관식</option><option value="ox">OX</option><option value="fill">단답형</option><option value="essay">서술형</option></select>
+<button class="btn" id="wrong">틀린 문제만</button><button class="btn" id="shuffle">섞기</button><button class="btn" id="reset">초기화</button>
+<span class="score" id="score">0 / 0</span><div class="meter"><i id="bar"></i></div>
+</div>
+<div id="qs"></div>
+<p id="empty" class="cap" hidden>조건에 맞는 문제가 없다. 필터를 바꿔 보자.</p>
+</div></section>
+
+<footer class="band"><div class="in">자료: 생활 속의 생명과학 TA 세션(2026.12.10). '심화' 표시 문항·해설은 자료 밖 배경지식이니 시험 범위는 강의 기준으로 확인할 것.</div></footer>
+
+<script>
+{
+const T={env:'환경정화',micro:'미생물',clone:'클로닝 개념',embryo:'배아·태아',scnt:'SCNT',types:'클로닝 종류',repro:'생리적 클로닝',stem:'줄기세포',thera:'치료적 클로닝'};
+const CARDS=[
+['env','환경정화의 두 방법',['<b class="k">물리·화학적 방법</b>: 흡착, 침전, 산화·환원, 여과. 빠르지만 비용이 높거나 2차 오염 가능','<b class="k">생물학적 방법(Bioremediation)</b>: 미생물·식물·효소로 오염물질을 무독성·저독성 형태로 전환','친환경적이고 지속 가능']],
+['micro','미생물',['맨눈으로 볼 수 없을 만큼 작은 생물: 박테리아(유산균, 대장균), 곰팡이, 바이러스 등','보이지 않지만 다양한 기능 수행 (예: 프로바이오틱 유산균)','활용 단계: <b class="k">분리 → 동정 → 스크리닝(선별)</b>']],
+['clone','클로닝의 개념',['정의: 유전적으로 동일한 개체(clone)를 만드는 기술','어원: 그리스어 <b class="k">klōn</b>, 무성생식·식물의 가지붙이기에서 유래','동물은 대부분 유성생식만 가능 → 정자를 쓰는 순간 새 DNA 조합 → <b class="k">인공 클로닝</b>이 필요']],
+['embryo','배아와 태아',['<b class="k">배아</b>: 수정란이 분열을 시작해 기관 형성 전까지(임신 약 8주), 세포 덩어리','<b class="k">태아</b>: 8주 이후, 기관 형성 후 성장·성숙']],
+['scnt','SCNT (체세포 핵이식)',['① <b class="k">난자의 핵 제거</b>: 난자 껍데기 + 세포질만 남음 (난자 제공자 유전정보 0%)','② <b class="k">체세포 핵 이식</b>: 복제할 개체의 체세포(피부세포 등) 핵 주입 → 난자가 "수정되었다"고 인식, 분열 시작','③ <b class="k">클론 배아 형성</b>: 배반포까지 발달, 체세포 핵 제공자와 유전정보 동일','포유류가 무성생식한 것 같은 결과를 인위적으로 만든다']],
+['types','클로닝의 세 종류',['유전자 클로닝: 특정 DNA 조각을 복제 (플라스미드, 제한효소)','세포 클로닝: 한 세포 → 동일 세포 집단 (균주)','유기체 클로닝: 유전적으로 동일한 개체 (돌리)','"닮게"가 아니라 "유전적으로 동일한 사본"']],
+['repro','생리적 클로닝',['목표: DNA가 동일한 <b class="k">개체</b> 전체 복제','과정: SCNT → 배아 발달 → <b class="k">자궁 이식</b> → 임신 유지 → 출생','대표 사례: <b class="k">복제양 돌리</b>','활용: 우수 형질 가축, 멸종위기 동물 보존, 연구용 동물']],
+['stem','줄기세포',['<b class="k">자기재생</b>: 분열해 같은 줄기세포를 계속 만듦 → 피부·장·혈액이 유지되는 이유','<b class="k">다중 분화능</b>: 신경·근육·혈액·간·피부 등 다양한 세포로 분화','배아줄기세포: 몸 전체의 기초 재료 / 성체줄기세포: 손상 세포 대체·재생','기원, 분화능, 분리 방법, 활용에서 차이']],
+['thera','치료적 클로닝',['목표: 환자 DNA를 가진 <b class="k">배아줄기세포</b> 확보','기존 문제: 기증자 줄기세포는 DNA가 달라 <b class="k">면역 거부</b> → 평생 면역억제제','성체줄기세포는 특정 조직만 → <b class="k">다능성</b> 배아줄기세포 필요','환자 체세포 핵 SCNT → 배반포 → <b class="k">ICM</b>에서 ES 세포 추출 → 거부반응 없음']]];
+document.getElementById('cards').innerHTML=CARDS.map((c,i)=>`<div class="card"><h3><span class="no">${i+1}</span>${c[1]}</h3><ul>${c[2].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+const Q=[
+{id:1,t:'env',k:'mc',q:'생물학적 정화(Bioremediation)에 대한 설명으로 옳은 것은?',o:['흡착·침전·여과로 오염물질을 걸러낸다','미생물·식물·효소로 오염물질을 무독성 또는 저독성 형태로 바꾼다','처리 속도가 가장 빠르지만 2차 오염 위험이 크다','산화제·환원제 같은 화학약품을 투입한다'],a:1,e:'생물학적 방법은 생물이 오염물질을 분해·전환한다. 나머지는 물리·화학적 방법의 특징이다.'},
+{id:2,t:'env',k:'ox',q:'물리·화학적 정화 방법은 처리 속도가 빠르지만 비용이 높거나 2차 오염을 일으킬 수 있다.',a:true,e:'자료 그대로의 비교 포인트. 생물학적 방법은 친환경적·지속 가능.'},
+{id:3,t:'env',k:'ox',q:'생물학적 정화는 친환경적이지만 지속 가능성이 낮다는 것이 단점이다.',a:false,e:'자료는 생물학적 방법을 "비교적 친환경적이고 지속 가능"하다고 설명한다.'},
+{id:4,t:'env',k:'fill',q:'미생물·식물·효소를 이용해 오염물질을 무독성 또는 저독성 형태로 바꾸는 정화 방법을 무엇이라 하는가? (영어 또는 우리말)',a:['Bioremediation','바이오레메디에이션','생물학적정화','생물정화'],e:'Bioremediation, 생물학적 정화. 친환경적이고 지속 가능하다.'},
+{id:5,t:'env',k:'fill',q:'물리·화학적 정화 방법의 예를 하나 쓰시오.',a:['흡착','침전','산화','환원','산화환원','여과'],e:'자료의 예시: 흡착, 침전, 산화·환원, 여과.'},
+{id:6,t:'env',k:'essay',q:'환경 정화의 두 가지 방법을 비교하고, 생물학적 정화의 장점을 서술하시오.',m:'물리·화학적 방법은 흡착, 침전, 산화·환원, 여과 등으로 오염물질을 처리한다. 속도가 빠르지만 비용이 높거나 2차 오염을 일으킬 수 있다.\n생물학적 방법(Bioremediation)은 미생물·식물·효소로 오염물질을 무독성 또는 저독성 형태로 전환한다. 비교적 친환경적이고 지속 가능하다는 장점이 있다. 활용할 미생물은 분리 → 동정 → 스크리닝으로 찾는다.',c:['물리·화학적: 방법 예시 + 장단점','생물학적: 미생물·식물·효소, 무독성/저독성 전환','장점: 친환경·지속 가능']},
+{id:7,t:'micro',k:'fill',q:'유용한 미생물을 활용하는 단계: 분리 → (    ) → 스크리닝(선별)',a:['동정','identification'],e:'분리한 미생물이 무엇인지 확인하는 것이 동정(同定)이다.'},
+{id:8,t:'micro',k:'fill',q:'유용 미생물 활용 단계 중 마지막 \'스크리닝\'을 우리말로 쓰면?',a:['선별'],e:'분리 → 동정 → 스크리닝(선별). 원하는 기능을 가진 미생물을 골라내는 단계.'},
+{id:9,t:'micro',k:'fill',q:'맨눈으로 볼 수 없을 만큼 작은 생물을 통틀어 무엇이라 하는가?',a:['미생물','microorganism','microbe'],e:'박테리아, 곰팡이, 바이러스 등이 포함된다(TA 자료 기준).'},
+{id:10,t:'micro',k:'essay',q:'미생물의 정의를 쓰고, 유용 미생물을 환경 정화에 활용하기 위한 과정을 서술하시오.',m:'미생물은 맨눈으로 볼 수 없을 만큼 작은 생물로, 박테리아(유산균·대장균), 곰팡이, 바이러스 등 다양하다. 눈에 보이지 않지만 프로바이오틱 유산균처럼 다양한 기능을 수행한다.\n이를 환경 정화에 쓰려면 먼저 환경에서 미생물을 분리하고, 그것이 어떤 미생물인지 동정한 뒤, 오염물질을 분해하는 능력이 있는 것을 스크리닝(선별)한다. 선별한 미생물로 오염물질을 무독성·저독성 형태로 바꾸는 것이 생물학적 정화다.',c:['정의: 맨눈으로 볼 수 없는 작은 생물 + 종류','유용 미생물 예시','분리 → 동정 → 스크리닝(선별)','생물학적 정화와 연결']},
+{id:11,t:'clone',k:'mc',q:'동물이 자연적으로 클론을 만들기 어려운 이유는?',o:['동물 세포에는 핵이 없어서','대부분 유성생식만 하므로 정자가 관여하면 새로운 DNA 조합이 생겨서','동물은 세포 분열을 하지 않아서','동물의 DNA는 복제되지 않아서'],a:1,e:'정자를 쓰는 순간 부모 DNA가 50:50으로 섞여 새 개체가 된다. 그래서 인공 클로닝이 필요하다.'},
+{id:12,t:'clone',k:'ox',q:'세균의 분열과 식물의 가지를 통한 번식은 유성생식의 예이다.',a:false,e:'둘 다 무성생식이다. 부모 1명 → 유전적으로 동일한 자손.'},
+{id:13,t:'clone',k:'fill',q:'clone의 어원인 그리스어 klōn은 \'무성생식\'을 뜻하며, 식물의 (    )에서 유래했다.',a:['가지붙이기','가지','잔가지','꺾꽂이','접붙이기'],e:'식물의 가지붙이기처럼 부모 하나로 동일한 개체를 얻는 것에서 왔다.'},
+{id:14,t:'clone',k:'fill',q:'부모 1명에게서 유전적으로 동일한 자손이 생기는 생식 방법은?',a:['무성생식'],e:'식물의 가지, 세균 분열 등. 무성생식을 하는 생물만 자연적으로 클론을 만든다.'},
+{id:15,t:'clone',k:'fill',q:'정자와 난자가 만나 부모 DNA가 50:50으로 섞이는 생식 방법은?',a:['유성생식'],e:'새로운 DNA 조합이 생기므로 자연적으로는 클론이 생기지 않는다.'},
+{id:16,t:'clone',k:'essay',q:'유성생식과 무성생식을 비교하고, 동물을 복제하려면 인공적인 클로닝이 필요한 이유를 서술하시오.',m:'유성생식은 정자와 난자가 만나 부모 DNA가 50:50으로 섞이므로 완전히 새로운 조합의 DNA를 가진 자손이 생긴다. 무성생식은 부모 1명에게서 유전적으로 동일한 자손이 생기며, 식물의 가지나 세균 분열이 그 예다.\n대부분의 동물은 유성생식만 하므로 정자가 관여하는 순간 새로운 DNA 조합이 생겨 클론이 아니라 새로운 개체가 된다. 따라서 동물의 클론을 얻으려면 정자 없이 배아를 만드는 SCNT 같은 인공 클로닝 기술이 필요하다.',c:['유성생식: 부모 DNA 50:50, 새 조합','무성생식: 부모 1명, 동일 자손, 예시','동물은 유성생식만 → 정자 관여 시 새 개체','결론: SCNT 등 인공 클로닝 필요']},
+{id:17,t:'embryo',k:'fill',q:'배아 단계는 기관 형성 전, 임신 약 (    )주까지를 말한다. (숫자)',a:['8','8주','여덟'],e:'8주 이후는 태아.'},
+{id:18,t:'embryo',k:'fill',q:'수정란이 분열을 시작해 기관이 형성되기 전까지의 세포 덩어리 단계를 무엇이라 하는가?',a:['배아','embryo'],e:'배아(Embryo), 임신 약 8주까지.'},
+{id:19,t:'embryo',k:'fill',q:'임신 8주 이후, 기관이 형성된 뒤 성장·성숙하는 시기를 무엇이라 하는가?',a:['태아','fetus'],e:'태아(Fetus). 배아와의 구분 기준은 기관 형성 여부.'},
+{id:20,t:'embryo',k:'essay',q:'배아와 태아를 구분하고, 치료적 클로닝에서 배반포 단계가 중요한 이유를 서술하시오.',m:'배아는 수정란이 분열을 시작해 기관이 형성되기 전까지(임신 약 8주)의 세포 덩어리이고, 태아는 8주 이후 기관이 형성된 뒤 성장·성숙하는 시기다. 둘을 나누는 기준은 기관 형성 여부다.\n배반포는 배아 초기 단계로, 안쪽의 내세포괴(ICM)에 다능성 배아줄기세포가 있다. 치료적 클로닝은 SCNT로 만든 클론 배아를 배반포까지 배양한 뒤 ICM에서 줄기세포를 얻으므로, 이 단계가 줄기세포를 확보하는 지점이 된다.',c:['배아: 기관 형성 전, 약 8주까지, 세포 덩어리','태아: 8주 이후, 기관 형성 후 성장','배반포의 ICM에 다능성 배아줄기세포','치료적 클로닝은 배반포 ICM에서 추출']},
+{id:21,t:'scnt',k:'mc',q:'SCNT의 과정을 순서대로 바르게 나열한 것은?',o:['체세포 핵 이식 → 난자 핵 제거 → 클론 배아 형성','난자 핵 제거 → 체세포 핵 이식 → 클론 배아(배반포) 형성','클론 배아 형성 → 난자 핵 제거 → 체세포 핵 이식','난자 핵 제거 → 정자 수정 → 체세포 핵 이식'],a:1,e:'빈 난자를 먼저 만들고, 체세포 핵을 넣고, 분열시켜 배반포까지 키운다. 정자는 쓰지 않는다.'},
+{id:22,t:'scnt',k:'mc',deep:1,q:'클론 배아에서 난자 제공자에게서 유래하는 유전물질은?',o:['핵 DNA 전부','미토콘드리아 DNA','성염색체','없다, 완전히 0%'],a:1,e:'심화: 핵은 제거되지만 세포질 속 미토콘드리아는 남는다. 그래서 "핵 유전정보가 동일"이 정확한 표현.'},
+{id:23,t:'scnt',k:'ox',q:'핵을 제거한 난자에 체세포 핵을 넣으면, 난자는 이를 수정된 것으로 인식해 세포 분열을 시작한다.',a:true,e:'정자 없이도 분열이 시작되는 것이 SCNT의 핵심.'},
+{id:24,t:'scnt',k:'fill',q:'SCNT는 무엇의 약자인가? (한글 또는 영어)',a:['체세포핵이식','체세포핵치환','somaticcellnucleartransfer'],e:'Somatic Cell Nuclear Transfer, 체세포 핵이식.'},
+{id:25,t:'scnt',k:'fill',q:'SCNT로 만든 클론 배아의 핵 유전정보는 누구와 동일한가?',a:['체세포제공자','체세포핵제공자','체세포공여자','체세포핵공여자','체세포를준개체','체세포핵을준개체','복제하려는개체'],e:'난자의 핵은 제거되므로 난자 제공자의 핵 유전정보는 0%. 체세포 핵을 준 개체와 같다.'},
+{id:26,t:'scnt',k:'fill',q:'클론 배아가 분열해 도달하는 단계로, 안쪽에 내세포괴를 가진 초기 배아를 무엇이라 하는가?',a:['배반포','blastocyst','포배'],e:'배반포(blastocyst). 치료적 클로닝은 이 단계의 ICM에서 줄기세포를 얻는다.'},
+{id:27,t:'scnt',k:'essay',q:'SCNT의 세 단계를 설명하고, 만들어진 배아가 누구와 유전적으로 동일한지 그 이유와 함께 서술하시오.',m:'① 난자의 핵을 제거해 난자 껍데기와 세포질만 남긴다(난자 제공자의 핵 유전정보 0%). ② 복제하려는 개체의 체세포(예: 피부세포) 핵을 난자에 주입하면, 난자는 수정된 것으로 인식해 분열을 시작한다. ③ 분열을 거듭해 배반포 단계의 클론 배아가 된다.\n배아의 핵 유전정보는 난자 제공자가 아니라 체세포 핵을 제공한 개체와 동일하다. 원래 난자의 핵을 없애고 체세포 핵만 넣었기 때문이다(심화: 미토콘드리아 DNA는 난자 유래).',c:['탈핵 (난자 제공자 핵 정보 0%)','체세포 핵 주입 → 수정으로 인식해 분열','배반포 형성','체세포 핵 공여자와 동일 + 이유']},
+{id:28,t:'types',k:'ox',q:'복제양 돌리는 유기체(개체) 클로닝의 예이다.',a:true,e:'한 동물과 유전적으로 동일한 새 개체를 만든 사례.'},
+{id:29,t:'types',k:'fill',q:'플라스미드, 제한효소, 재조합 DNA를 이용해 특정 DNA 조각을 복제하는 클로닝은?',a:['유전자클로닝','유전자복제','genecloning','dna클로닝'],e:'유전자 클로닝. 중간고사 범위와 연결된다.'},
+{id:30,t:'types',k:'fill',q:'하나의 세포가 분열해 동일한 세포 집단(예: 균주)을 만드는 클로닝은?',a:['세포클로닝','세포복제','cellcloning'],e:'세포 클로닝. 단일 세포에서 배양된 균주가 예.'},
+{id:31,t:'types',k:'essay',q:'클로닝의 세 종류를 구분해 각각의 예를 들고, 이번 범위의 SCNT는 어디에 해당하는지 서술하시오.',m:'유전자 클로닝은 특정 DNA 조각을 그대로 복제해 여러 사본을 만드는 것으로, 재조합 DNA·플라스미드·제한효소를 이용한다. 세포 클로닝은 하나의 세포가 분열해 동일한 세포 집단을 만드는 것으로, 단일 세포에서 배양한 균주가 예다. 유기체(개체) 클로닝은 한 동물과 유전적으로 동일한 새 개체를 만드는 것으로, 복제양 돌리가 대표 사례다.\nSCNT는 유기체 클로닝의 첫 단계로, 정확히는 세포와 유기체 클로닝의 경계에 걸쳐 있다. 세 경우 모두 "닮게"가 아니라 "유전적으로 동일한 사본"을 만든다는 점이 공통이다.',c:['유전자 클로닝 + 플라스미드·제한효소','세포 클로닝 + 균주','유기체 클로닝 + 돌리','SCNT = 유기체 클로닝(세포~개체 경계)']},
+{id:32,t:'repro',k:'mc',q:'생리적 클로닝에만 있는 단계는?',o:['난자 핵 제거','체세포 핵 이식','배반포까지 배양','배아를 자궁에 이식하고 임신을 유지'],a:3,e:'자궁 착상 → 임신 → 출산이 생리적(생식적) 클로닝의 특징.'},
+{id:33,t:'repro',k:'fill',q:'생리적 클로닝의 대표 사례인 복제양의 이름은?',a:['돌리','dolly'],e:'돌리(Dolly). 심화: 1996년 영국 로슬린 연구소 이언 윌머트 팀.'},
+{id:34,t:'repro',k:'fill',q:'생리적 클로닝과 치료적 클로닝에 공통된 첫 단계를 영문 약자로 쓰시오.',a:['SCNT'],e:'둘 다 SCNT로 시작하고 배반포 이후 목표가 갈린다.'},
+{id:35,t:'repro',k:'fill',q:'생리적 클로닝에서 클론 배아를 자궁에 이식한 뒤 이어지는 두 과정은? (예: ○○ 유지 → ○○)',a:['임신유지출생','임신출산','임신유지출산','임신출생','임신유지→출생','임신유지→출산'],e:'배아 이식 → 임신 유지 → 유전적으로 동일한 개체 출생.'},
+{id:36,t:'repro',k:'essay',q:'생리적 클로닝과 치료적 클로닝의 공통점과 차이점을 서술하시오.',m:'공통점: 둘 다 SCNT로 시작한다. 핵을 제거한 난자에 체세포 핵을 이식해 유전적으로 동일한 클론 배아를 만들고 배반포까지 배양한다.\n차이점: 생리적 클로닝은 이 배아를 자궁에 이식해 임신·출산까지 진행하여 DNA가 동일한 개체를 만든다(예: 돌리, 가축·멸종위기종). 치료적 클로닝은 환자의 체세포 핵을 이용해 배반포의 내세포괴에서 배아줄기세포를 얻고, 이를 분화시켜 손상된 세포·장기를 대체한다. 목표가 개체냐 세포냐에서 갈린다.',c:['공통 출발점 SCNT','생리적: 자궁 이식 → 출생, 개체','치료적: ICM → 배아줄기세포, 세포 치료','사례·활용 각 1개 이상']},
+{id:37,t:'repro',k:'essay',deep:1,q:'생리적 클로닝을 인간에게 적용하지 않는 이유와 치료적 클로닝의 윤리적 쟁점을 서술하시오.',m:'생리적 클로닝은 유전적으로 동일한 개체를 출산까지 만드는 기술이므로, 인간에게 적용하면 인간 개체 복제가 되어 인간 존엄성과 정체성 문제, 안전성 문제를 낳는다. 그래서 가축 복제, 멸종위기 동물 보존, 연구용 동물 확보 등에만 쓰인다.\n치료적 클로닝은 출산을 목표로 하지 않지만, 배반포 단계의 배아에서 ICM을 꺼내면서 배아가 파괴되고, 많은 난자를 확보해야 한다는 쟁점이 있다. 이에 대한 대안으로 배아 없이 체세포를 역분화한 iPS 세포가 연구된다(심화).',c:['인간 개체 복제 → 존엄성·안전성 문제','생리적 클로닝의 허용 활용 분야','치료적: 배아 파괴·난자 확보 쟁점','대안 언급(iPS 세포)']},
+{id:38,t:'stem',k:'mc',q:'성체줄기세포의 역할로 옳지 않은 것은?',o:['손상되거나 노화된 세포 대체','조직의 회복과 재생','상처 치유와 장기 유지','발달 초기에 신체 모든 조직과 장기의 기초 재료가 됨'],a:3,e:'모든 조직의 기초 재료는 배아줄기세포의 역할.'},
+{id:39,t:'stem',k:'fill',q:'줄기세포가 분열해 동일한 줄기세포를 계속 만들어내는 능력은?',a:['자기재생','자가재생','selfrenewal','자기복제'],e:'자기재생(Self-renewal). 줄기세포가 고갈되지 않고 평생 조직을 재생하는 기반.'},
+{id:40,t:'stem',k:'fill',q:'줄기세포가 신경·근육·혈액·간세포 등 서로 다른 기능의 세포로 분화할 수 있는 능력은?',a:['다중분화능','분화능','다분화능','potency','다능성'],e:'다중 분화능(Potency). 다른 하나의 핵심 능력은 자기재생.'},
+{id:41,t:'stem',k:'fill',q:'손상되거나 노화된 세포를 대체하고 조직 재생을 담당하는, 다 자란 몸에 있는 줄기세포는?',a:['성체줄기세포','adultstemcell'],e:'성체줄기세포. 특정 조직 범위에서만 분화한다는 한계가 있다.'},
+{id:42,t:'stem',k:'essay',q:'줄기세포의 두 가지 핵심 능력을 정의하고 각각 예를 들어 설명하시오.',m:'첫째, 자기재생(Self-renewal)은 줄기세포가 분열해 동일한 줄기세포를 계속 만들어내는 능력이다. 줄기세포가 고갈되지 않고 평생 조직을 재생할 수 있는 기반이 되며, 피부·장·혈액처럼 계속 교체되는 조직이 유지되는 이유다.\n둘째, 다중 분화능(Potency)은 줄기세포가 서로 다른 기능의 다양한 세포로 분화하는 능력이다. 예를 들어 신경세포, 근육세포, 혈액세포, 간세포, 피부세포 등으로 분화할 수 있다.',c:['자기재생 정의','자기재생 예: 피부·장·혈액 유지','다중 분화능 정의','분화 예: 신경·근육·혈액·간 등']},
+{id:43,t:'stem',k:'essay',q:'배아줄기세포와 성체줄기세포를 기원, 분화능, 역할 측면에서 비교하시오.',m:'기원: 배아줄기세포는 배반포의 내세포괴(ICM)에서, 성체줄기세포는 다 자란 몸의 조직에서 얻는다.\n분화능: 배아줄기세포는 다능성(pluripotent)으로 몸의 거의 모든 세포로 분화할 수 있지만, 성체줄기세포는 특정 조직 범위에서만 분화한다(예: 피부 줄기세포 → 피부세포).\n역할: 배아줄기세포는 발달 초기 모든 조직과 장기를 만드는 기초 재료이고, 성체줄기세포는 손상·노화 세포를 대체하며 조직 회복, 상처 치유, 장기 유지를 담당한다.',c:['기원: ICM vs 성체 조직','분화능: 다능성 vs 특정 조직 한정 + 예','역할: 발달 기초 재료 vs 재생·유지','세 측면 모두 비교']},
+{id:44,t:'thera',k:'mc',q:'치료적 클로닝에서 성체줄기세포가 아닌 배아줄기세포를 써야 하는 이유는?',o:['성체줄기세포는 자기재생을 못 해서','성체줄기세포는 특정 조직 범위에서만 분화해 다양한 장기를 만들 수 없어서','배아줄기세포는 면역 반응을 일으키지 않는 특별한 세포라서','성체줄기세포는 핵이 없어서'],a:1,e:'예: 피부 줄기세포 → 피부세포만. 심장·뇌·간을 모두 만들려면 다능성(pluripotent) 배아줄기세포가 필요.'},
+{id:45,t:'thera',k:'ox',q:'다른 사람의 자연 배아에서 얻은 배아줄기세포를 환자에게 이식해도 면역 거부반응이 없다.',a:false,e:'자연 배아는 기증자의 DNA라 환자와 다르다. 그래서 환자 체세포 핵으로 SCNT를 한다.'},
+{id:46,t:'thera',k:'fill',q:'배아줄기세포는 배반포(blastocyst)의 (    )에서 얻는다.',a:['내세포괴','icm','innercellmass','속세포덩어리'],e:'내세포괴(ICM, Inner Cell Mass).'},
+{id:47,t:'thera',k:'fill',q:'다른 사람의 줄기세포를 이식받은 환자가 거부반응을 막기 위해 평생 복용해야 하는 약은?',a:['면역억제제'],e:'기증자와 DNA가 달라 면역계가 공격하기 때문. 치료적 클로닝이 해결하려는 문제.'},
+{id:48,t:'thera',k:'fill',q:'몸의 거의 모든 세포로 분화할 수 있는 배아줄기세포의 성질을 영어로 쓰시오. (P로 시작)',a:['pluripotent','pluripotency','플루리포텐트'],e:'Pluripotent(다능성). 성체줄기세포는 이 성질이 없어 치료적 클로닝에 배아줄기세포가 필요하다.'},
+{id:49,t:'thera',k:'fill',deep:1,q:'2006년 야마나카 신야가 체세포를 되돌려 만든, 배아 없이 얻는 다능성 줄기세포의 이름은?',a:['iPS세포','iPSC','유도만능줄기세포','유도다능성줄기세포','ips'],e:'심화: iPS 세포(유도만능줄기세포). 난자·배아 없이 환자 맞춤 다능성 세포를 얻는 대안.'},
+{id:50,t:'thera',k:'essay',q:'치료적 클로닝이 기존 줄기세포 치료의 한계를 어떻게 해결하는지 \'면역 거부\'와 \'다능성\'을 중심으로 서술하시오.',m:'기존 치료에 쓰는 기증자 배아줄기세포나 일반 줄기세포는 환자와 DNA가 달라 면역계가 공격하므로 이식이 실패하거나 평생 면역억제제가 필요하다. 또 성체줄기세포는 특정 조직으로만 분화해 심장·뇌·간 같은 다양한 조직을 만들 수 없으므로 다능성 배아줄기세포가 필요하다.\n치료적 클로닝은 환자의 체세포 핵을 탈핵 난자에 이식(SCNT)해 환자 DNA를 가진 배아를 만들고, 배반포의 내세포괴에서 배아줄기세포를 얻는다. 이 세포는 다능성을 가져 필요한 세포로 분화할 수 있고, 환자와 유전자가 같아 거부반응이 없다.',c:['기증자 세포 → DNA 차이 → 면역 거부·면역억제제','성체줄기세포 분화 범위의 한계 → 다능성 필요','환자 체세포 핵 SCNT → 배반포 → ICM','결론: 다능성 + 거부반응 없음']}];
+const N=Q.length;
+document.querySelector('nav a[href="#quiz"]').textContent='연습문제 '+N;
+{const c=k=>Q.filter(q=>q.k===k).length;document.querySelector('#quiz .lead').textContent=`${N}문항: 단답형 ${c('fill')} · 서술형 ${c('essay')} · 객관식 ${c('mc')} · OX ${c('ox')}. 단답형은 핵심어를 직접 써서 채점하고, 서술형은 답안을 먼저 써 본 뒤 모범답안·채점 기준과 비교한다. 진행 상황은 이 기기에만 저장된다.`}
+const KN={mc:'객관식',ox:'OX',fill:'단답형',essay:'서술형'};
+const ft=document.getElementById('ftopic');ft.innerHTML+=Object.entries(T).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+let S={};try{S=JSON.parse(localStorage.getItem('lsb-quiz2')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('lsb-quiz2',JSON.stringify(S))}catch(e){}};
+let order=Q.map(q=>q.id),onlyWrong=false;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const draft=id=>{try{return localStorage.getItem('lsb-draft'+id)||''}catch(e){return ''}};
+const norm=s=>String(s).toLowerCase().replace(/[\s()（）\-·.,]/g,'');
+function body(q){
+ const st=S[q.id];
+ if(q.k==='mc')return `<div class="opts">${q.o.map((o,i)=>`<button class="opt${st?(i===q.a?' ok':(st.v===i?' no':'')):''}" data-i="${i}" ${st?'disabled':''}>${'①②③④'[i]} ${o}</button>`).join('')}</div>`;
+ if(q.k==='ox')return `<div class="ox">${[true,false].map(v=>`<button class="opt${st?(v===q.a?' ok':(st.v===v?' no':'')):''}" data-v="${v}" ${st?'disabled':''}>${v?'O':'X'}</button>`).join('')}</div>`;
+ if(q.k==='fill')return `<form class="fill"><input id="in${q.id}" autocomplete="off" placeholder="답 입력" ${st?'disabled':''} value="${st?String(st.v).replace(/"/g,'&quot;'):''}"><button class="btn solid" ${st?'disabled':''}>확인</button></form>`;
+ return `<textarea class="ta" id="ta${q.id}" rows="6" placeholder="내 답안을 먼저 써 보자 (기기에 저장됨)" ${st?'readonly':''}>${esc(st?(st.txt||''):draft(q.id))}</textarea>`+(st?'':`<button class="btn solid" data-show="1" style="margin-top:8px">모범답안 보기</button>`)+`<div class="cnt" id="cn${q.id}">${(st?(st.txt||''):draft(q.id)).length}자</div>`;
+}
+function exp(q){
+ const st=S[q.id];if(!st)return '';
+ if(q.k==='essay')return `<div class="exp"><div class="model"><b>모범답안</b>\n${q.m}</div><div class="chk" style="margin-top:8px"><b>채점 기준: 내 답안에 들어간 것을 체크</b>${q.c.map((c,i)=>`<label><input type="checkbox" data-c="${i}" ${st.c&&st.c[i]?'checked':''}>${c}</label>`).join('')}</div></div>`;
+ const ans=q.k==='mc'?'정답 '+'①②③④'[q.a]:q.k==='ox'?'정답 '+(q.a?'O':'X'):'정답 '+q.a[0];
+ return `<div class="exp"><span class="res ${st.ok?'o':'x'}">${st.ok?'정답':'오답'}</span>${st.ok?'':ans+'. '}${q.e}</div>`;
+}
+function render(){
+ const tp=ft.value,ty=document.getElementById('ftype').value;
+ const list=order.map(id=>Q.find(q=>q.id===id)).filter(q=>(!tp||q.t===tp)&&(!ty||q.k===ty)&&(!onlyWrong||(S[q.id]&&S[q.id].ok===false)));
+ document.getElementById('qs').innerHTML=list.map((q,n)=>`<div class="q" data-id="${q.id}"><div class="meta"><span>${n+1}</span> · ${T[q.t]} · ${KN[q.k]}${q.deep?' · 심화':''}</div><p class="t">${q.q}</p>${body(q)}${exp(q)}</div>`).join('');
+ document.getElementById('empty').hidden=list.length>0;
+ const g=Q.filter(q=>q.k!=='essay'),done=g.filter(q=>S[q.id]),ok=done.filter(q=>S[q.id].ok);
+ document.getElementById('score').textContent=`정답 ${ok.length} / 푼 문제 ${done.length} (자동채점 ${g.length})`;
+ document.getElementById('bar').style.width=(done.length/g.length*100)+'%';
+ document.getElementById('wrong').classList.toggle('solid',onlyWrong);
+}
+const box=document.getElementById('qs');
+box.addEventListener('click',e=>{
+ const qe=e.target.closest('.q');if(!qe)return;const q=Q.find(x=>x.id===+qe.dataset.id);
+ const b=e.target.closest('button');
+ if(b&&b.dataset.i!==undefined){const v=+b.dataset.i;S[q.id]={v,ok:v===q.a};save();render()}
+ else if(b&&b.dataset.v!==undefined){const v=b.dataset.v==='true';S[q.id]={v,ok:v===q.a};save();render()}
+ else if(b&&b.dataset.show){const ta=document.getElementById('ta'+q.id);S[q.id]={c:[],txt:ta?ta.value:''};save();render()}
+});
+box.addEventListener('input',e=>{const ta=e.target.closest('textarea.ta');if(!ta)return;const id=ta.id.slice(2);document.getElementById('cn'+id).textContent=ta.value.length+'자';try{localStorage.setItem('lsb-draft'+id,ta.value)}catch(_){}});
+box.addEventListener('change',e=>{const c=e.target.closest('input[data-c]');if(!c)return;const id=+e.target.closest('.q').dataset.id;S[id].c[+c.dataset.c]=c.checked;save()});
+box.addEventListener('submit',e=>{e.preventDefault();const id=+e.target.closest('.q').dataset.id,q=Q.find(x=>x.id===id),v=document.getElementById('in'+id).value.trim();if(!v)return;S[id]={v,ok:q.a.some(a=>norm(a)===norm(v))};save();render()});
+ft.onchange=render;document.getElementById('ftype').onchange=render;
+document.getElementById('wrong').onclick=()=>{onlyWrong=!onlyWrong;render()};
+document.getElementById('shuffle').onclick=()=>{for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}render()};
+const rb=document.getElementById('reset');let arm=0;
+rb.onclick=()=>{if(!arm){arm=1;rb.textContent='한 번 더 누르면 초기화';setTimeout(()=>{arm=0;rb.textContent='초기화'},3000);return}S={};save();order=Q.map(q=>q.id);onlyWrong=false;arm=0;rb.textContent='초기화';render()};
+render();
+
+/* SCNT diagram */
+const fig=document.getElementById('fig'),svg=document.getElementById('svg');
+function cell(x,y,r,fill,nuc,extra=''){return `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="var(--red)" stroke-width="2"/>${nuc?`<circle cx="${x+nuc[0]}" cy="${y+nuc[1]}" r="${nuc[2]}" fill="${nuc[3]}"/>`:''}${extra}`}
+function lab(x,y,a,b,anchor='middle'){return `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="14" font-weight="700" fill="var(--ink)">${a}</text>${b?`<text x="${x}" y="${y+18}" text-anchor="${anchor}" font-size="13" fill="var(--mut)">${b}</text>`:''}`}
+function arrow(x1,y1,x2,y2,c='var(--mut)'){const a=Math.atan2(y2-y1,x2-x1),h=8;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2"/><path d="M${x2},${y2} L${x2-h*Math.cos(a-.45)},${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)},${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`}
+function blast(x,y,r){let s=`<circle cx="${x}" cy="${y}" r="${r}" fill="var(--agar2)" stroke="var(--red)" stroke-width="2"/>`;for(let i=0;i<14;i++){const a=i/14*Math.PI*2;s+=`<circle cx="${x+Math.cos(a)*(r-6)}" cy="${y+Math.sin(a)*(r-6)}" r="5" fill="var(--bg)" stroke="var(--red)" stroke-width="1"/>`}const ix=x-r*.32,iy=y-r*.15;for(let i=0;i<6;i++){s+=`<circle cx="${ix+(i%3)*7-7}" cy="${iy+Math.floor(i/3)*7}" r="5" fill="var(--grn)"/>`}return s}
+function sheep(x,y,s){let w='';for(let i=0;i<9;i++){w+=`<circle cx="${x-14*s+(i%5)*7*s}" cy="${y-5*s+Math.floor(i/5)*9*s}" r="${7*s}" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/>`}return `<rect x="${x-12*s}" y="${y+6*s}" width="${3*s}" height="${12*s}" fill="var(--ink)"/><rect x="${x+8*s}" y="${y+6*s}" width="${3*s}" height="${12*s}" fill="var(--ink)"/>${w}<ellipse cx="${x+20*s}" cy="${y-6*s}" rx="${7*s}" ry="${9*s}" fill="var(--ink)"/>`}
+function stems(x,y){return `<circle cx="${x}" cy="${y}" r="15" fill="var(--grn)"/>`+[[-46,-30,'신경'],[46,-30,'심장'],[-46,32,'혈액'],[46,32,'간']].map(([dx,dy,t])=>`<line x1="${x}" y1="${y}" x2="${x+dx*.7}" y2="${y+dy*.7}" stroke="var(--grn)" stroke-width="2"/><circle cx="${x+dx}" cy="${y+dy}" r="10" fill="var(--bg)" stroke="var(--grn)" stroke-width="2"/><text x="${x+dx+(dx>0?14:-14)}" y="${y+dy+5}" text-anchor="${dx>0?'start':'end'}" font-size="13" fill="var(--ink)">${t}</text>`).join('')}
+function draw(){
+ const W=fig.clientWidth,H=fig.clientHeight,v=W<700;
+ const R=v?24:Math.max(20,Math.min(W*.03,H*.075));
+ const L=v?{egg:[.22,.07,'r'],enu:[.22,.22,'r'],soma:[.84,.15,'l'],rec:[.5,.38,'r'],bla:[.5,.55,'r'],rep:[.22,.8,'b'],the:[.7,.8,'b']}
+  :{egg:[.12,.33,'b'],enu:[.27,.33,'b'],soma:[.12,.8,'b'],rec:[.42,.55,'b'],bla:[.56,.55,'b'],rep:[.78,.22,'r'],the:[.78,.78,'b']};
+ const n={},rr={egg:R,enu:R,soma:R*.7,rec:R,bla:R*1.15,rep:R*1.3,the:56};
+ for(const k in L)n[k]=[L[k][0]*W,L[k][1]*H];
+ const ar=(f,g,c)=>{const[x1,y1]=n[f],[x2,y2]=n[g],d=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/d,uy=(y2-y1)/d;return arrow(x1+ux*(rr[f]+6),y1+uy*(rr[f]+6),x2-ux*(rr[g]+8),y2-uy*(rr[g]+8),c)};
+ const lb=(k,a,b)=>{const[x,y]=n[k],side=L[k][2],r=rr[k];return side==='r'?lab(x+r+10,y-2,a,b,'start'):side==='l'?lab(x-r-10,y-2,a,b,'end'):lab(x,k==='the'?y+66:y+r+20,a,b)};
+ let s=ar('egg','enu')+ar('enu','rec','var(--red)')+ar('soma','rec','var(--red)')+ar('rec','bla')+ar('bla','rep')+ar('bla','the','var(--grn)');
+ s+=cell(...n.egg,R,'var(--agar2)',[0,0,R*.32,'var(--red)'])+lb('egg','난자','핵 = 난자 제공자');
+ s+=cell(...n.soma,R*.7,'var(--bg)',[0,0,R*.3,'#3a64c8'])+lb('soma','체세포','예: 피부세포의 핵');
+ s+=cell(...n.enu,R,'var(--agar2)',null,`<circle cx="${n.enu[0]}" cy="${n.enu[1]}" r="${R*.32}" fill="none" stroke="var(--red)" stroke-dasharray="4 3"/>`)+lb('enu','① 핵 제거','세포질만 남음');
+ s+=cell(...n.rec,R,'var(--agar2)',[0,0,R*.32,'#3a64c8'])+lb('rec','② 핵 이식','"수정됐다" → 분열');
+ s+=blast(...n.bla,R*1.15)+lb('bla','③ 배반포','초록 = 내세포괴(ICM)');
+ s+=sheep(n.rep[0]-R*.2,n.rep[1]-R*.1,R/16)+lb('rep','생리적 클로닝',v?'자궁 이식 → 출생':'자궁 이식 → 임신 → 출생 (돌리)');
+ s+=stems(...n.the)+lb('the','치료적 클로닝','ICM → 배아줄기세포 → 분화');
+ svg.innerHTML=s;
+}
+const ro=new ResizeObserver(draw);ro.observe(fig);
+}
+</script>
