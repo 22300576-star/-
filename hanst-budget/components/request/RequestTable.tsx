@@ -95,13 +95,17 @@ interface RowProps {
   showAccounting: boolean;
   readOnly: boolean;
   highlight: boolean;
+  /** 지울 줄 고르기 네모 */
+  selectable: boolean;
+  checked: boolean;
+  onToggle?: (id: string) => void;
   onPatch: (id: string, patch: ItemPatch) => void;
   onDelete: (item: RequestItem) => void;
   onDuplicate: (item: RequestItem) => void;
   onOpen: (item: RequestItem) => void;
 }
 
-const RowView = memo(function RowView({ row, showSubteam, showAccounting, readOnly, highlight, onPatch, onDelete, onDuplicate, onOpen }: RowProps) {
+const RowView = memo(function RowView({ row, showSubteam, showAccounting, readOnly, highlight, selectable, checked, onToggle, onPatch, onDelete, onDuplicate, onOpen }: RowProps) {
   const it = row.item;
   const set = (patch: ItemPatch) => onPatch(it.id, patch);
   const flag = (f: ItemField) => (row.flags.includes(f) ? 'bg-amber-50' : '');
@@ -109,9 +113,22 @@ const RowView = memo(function RowView({ row, showSubteam, showAccounting, readOn
   const L = (col: string) => `${row.no || '새'}번 ${col}`;
   const common = { disabled: readOnly, onEnter: moveDown };
   return (
-    <tr id={`row-${it.id}`} data-row="" className={`border-t border-line ${highlight ? 'row-flash' : ''}`}>
-      <td className="sticky left-0 z-[1] border-r border-line bg-white px-2 py-1 text-center">
-        <span className="num text-xs font-semibold text-ink-sub">{row.no || '—'}</span>
+    <tr id={`row-${it.id}`} data-row="" className={`border-t border-line ${checked ? 'bg-petal-50/50' : ''} ${highlight ? 'row-flash' : ''}`}>
+      <td className={`sticky left-0 z-[1] border-r border-line px-2 py-1 ${checked ? 'bg-petal-50' : 'bg-white'}`}>
+        {selectable ? (
+          <label className="flex cursor-pointer items-center gap-2">
+            <input
+              type="checkbox"
+              className="h-4 w-4 shrink-0 cursor-pointer accent-[#2D317E]"
+              checked={checked}
+              onChange={() => onToggle?.(it.id)}
+              aria-label={`${row.no ? `${row.no}번` : '새'} 줄 고르기`}
+            />
+            <span className="num flex-1 text-center text-xs font-semibold text-ink-sub">{row.no || '—'}</span>
+          </label>
+        ) : (
+          <span className="num block text-center text-xs font-semibold text-ink-sub">{row.no || '—'}</span>
+        )}
       </td>
       {showSubteam && (
         <td className="px-1 py-1">
@@ -221,14 +238,26 @@ interface Props {
   onDelete: (item: RequestItem) => void;
   onDuplicate: (item: RequestItem) => void;
   onOpen: (item: RequestItem) => void;
+  /** 지울 줄 고르기 (넘기지 않거나 읽기 전용이면 네모를 안 보인다) */
+  selected?: ReadonlySet<string>;
+  onToggle?: (id: string) => void;
+  onToggleAll?: (ids: string[], on: boolean) => void;
   empty?: ReactNode;
   caption: string;
 }
 
-export function RequestTable({ groups, showSubteam, showAccounting, readOnly = false, highlightId, empty, caption, ...handlers }: Props) {
-  const cols = COLS.filter((c) => (!c.subteam || showSubteam) && (!c.accounting || showAccounting));
+export function RequestTable({
+  groups, showSubteam, showAccounting, readOnly = false, highlightId, empty, caption, selected, onToggle, onToggleAll, ...handlers
+}: Props) {
+  const selectable = !readOnly && !!selected && !!onToggle;
+  const cols = COLS.filter((c) => (!c.subteam || showSubteam) && (!c.accounting || showAccounting)).map((c) =>
+    c.key === 'no' && selectable ? { ...c, width: showSubteam ? 112 : 96 } : c,
+  );
   const width = cols.reduce((a, c) => a + c.width, 0);
   const rows = groups.flatMap((g) => g.rows);
+  const ids = rows.map((r) => r.item.id);
+  const picked = selectable ? ids.filter((id) => selected.has(id)).length : 0;
+  const allPicked = picked > 0 && picked === ids.length;
   const priced = rows.filter((r) => r.amount !== null);
   const total = priced.reduce((a, r) => a + (r.amount as number), 0);
   const approved = rows.reduce((a, r) => a + (r.item.approved ?? 0), 0);
@@ -267,9 +296,31 @@ export function RequestTable({ groups, showSubteam, showAccounting, readOnly = f
                   c.accounting ? 'bg-[#DCE8F7] text-[#2B4C7E]' : 'bg-slate-100 text-ink-sub'
                 } ${c.align === 'right' ? 'text-right' : 'text-left'} ${i === 0 ? 'sticky left-0 z-[2] border-r border-line text-center' : ''}`}
               >
-                {c.letter && <span className="mr-1 text-[10px] font-semibold text-ink-mute">{c.letter}</span>}
-                {c.label}
-                {c.star && <span className="ml-0.5 text-petal-600">★</span>}
+                {c.key === 'no' && selectable ? (
+                  <label className="flex cursor-pointer items-center gap-2">
+                    <input
+                      type="checkbox"
+                      className="h-4 w-4 shrink-0 cursor-pointer accent-[#2D317E]"
+                      checked={allPicked}
+                      disabled={!ids.length}
+                      ref={(el) => {
+                        if (el) el.indeterminate = picked > 0 && !allPicked;
+                      }}
+                      onChange={(e) => onToggleAll?.(ids, e.target.checked)}
+                      aria-label="모든 줄 고르기"
+                    />
+                    <span className="flex-1 text-center">
+                      <span className="mr-1 text-[10px] font-semibold text-ink-mute">{c.letter}</span>
+                      {c.label}
+                    </span>
+                  </label>
+                ) : (
+                  <>
+                    {c.letter && <span className="mr-1 text-[10px] font-semibold text-ink-mute">{c.letter}</span>}
+                    {c.label}
+                    {c.star && <span className="ml-0.5 text-petal-600">★</span>}
+                  </>
+                )}
               </th>
             ))}
           </tr>
@@ -292,6 +343,9 @@ export function RequestTable({ groups, showSubteam, showAccounting, readOnly = f
                   showAccounting={showAccounting}
                   readOnly={readOnly}
                   highlight={highlightId === r.item.id}
+                  selectable={selectable}
+                  checked={selectable && selected.has(r.item.id)}
+                  onToggle={onToggle}
                   {...handlers}
                 />
               ))}

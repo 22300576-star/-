@@ -1,6 +1,6 @@
 'use client';
 
-import { Check, Copy, Database, Download, ExternalLink, FileSpreadsheet, FileUp, Plus, Upload } from 'lucide-react';
+import { Check, Copy, Database, Download, ExternalLink, FileSpreadsheet, FileUp, Plus, Trash2, Upload } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { NightCard, SiteBar } from '@/components/brand/Brand';
@@ -295,12 +295,23 @@ export function IntegrationPage() {
                 <input type="checkbox" className="h-4 w-4 accent-[#2D317E]" checked={showAccounting} onChange={(e) => setShowAccounting(e.target.checked)} />
                 본부 회계 작성 칸 보기 (승인액·재원·조정 사유)
               </label>
-              <button type="button" className="btn-secondary" onClick={() => setImportOpen(true)}>
-                <FileUp className="h-4 w-4" /> 엑셀 가져오기 (세부팀별로 나눠 넣기)
-              </button>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  className="btn-secondary enabled:hover:border-red-200 enabled:hover:bg-red-50 enabled:hover:text-over"
+                  onClick={editor.deleteSelected}
+                  disabled={!editor.selectedCount}
+                  title={editor.selectedCount ? undefined : '표 왼쪽 네모로 지울 줄을 고르세요'}
+                >
+                  <Trash2 className="h-4 w-4" /> 선택 항목 삭제{editor.selectedCount ? ` (${editor.selectedCount})` : ''}
+                </button>
+                <button type="button" className="btn-secondary" onClick={() => setImportOpen(true)}>
+                  <FileUp className="h-4 w-4" /> 엑셀 가져오기 (세부팀별로 나눠 넣기)
+                </button>
+              </div>
             </div>
             <p className="text-xs text-ink-sub">
-              세부팀이 적은 내용이 바로 보입니다. 여기서 고쳐도 같은 공용 목록이 바뀝니다. 번호는 내려받을 엑셀의 항목번호와 같습니다.
+              세부팀이 적은 내용이 바로 보입니다. 여기서 고쳐도 같은 공용 목록이 바뀝니다. 번호는 내려받을 엑셀의 항목번호와 같습니다. 지울 줄은 왼쪽 네모로 고른 뒤 선택 항목 삭제를 누릅니다.
             </p>
             <RequestTable
               caption="기획운영팀 통합 예산요청 항목"
@@ -312,6 +323,9 @@ export function IntegrationPage() {
               onDelete={editor.onDelete}
               onDuplicate={editor.onDuplicate}
               onOpen={editor.onOpen}
+              selected={editor.selected}
+              onToggle={editor.onToggle}
+              onToggleAll={editor.onToggleAll}
             />
           </section>
         )}
