@@ -45,7 +45,7 @@ export function SubteamNav({ current }: { current: SubteamId | 'all' }) {
   );
 }
 
-/** 세부팀 작성 화면: 세부팀이 자기 줄을 적고 회계 담당에게 제출한다 */
+/** 세부팀 작성 화면: 세부팀이 자기 줄을 적고 부팀장에게 제출한다 */
 export function TeamPage({ teamId }: { teamId: SubteamId }) {
   const toast = useToast();
   const { doc, status, error, pendingCount, dispatch } = useBudget();
@@ -134,7 +134,7 @@ export function TeamPage({ teamId }: { teamId: SubteamId }) {
                   disabled={!totals.count}
                   onClick={() => (counts.warn ? setAskSubmit(true) : submit())}
                 >
-                  <Send className="h-4 w-4" /> 회계 담당에게 제출하기
+                  <Send className="h-4 w-4" /> 부팀장에게 제출하기
                 </button>
               )}
               <button type="button" className="btn-on-night" onClick={() => void exportXlsx()} disabled={!totals.count}>
@@ -149,14 +149,14 @@ export function TeamPage({ teamId }: { teamId: SubteamId }) {
           <aside className="flex items-start gap-3 rounded-xl border border-petal-200 bg-petal-50 px-4 py-3 text-sm text-ink">
             <MessageSquareText className="mt-0.5 h-4 w-4 shrink-0 text-petal-600" aria-hidden />
             <p>
-              <b className="mr-1.5">회계 담당 메모</b>
+              <b className="mr-1.5">부팀장 메모</b>
               <span className="whitespace-pre-line">{info.memo}</span>
             </p>
           </aside>
         )}
         {submitted && (
           <p className="rounded-xl bg-emerald-50 px-4 py-3 text-sm text-emerald-800 ring-1 ring-inset ring-emerald-100">
-            {shortTime(info.submittedAt)}에 제출했습니다. 고칠 내용이 있으면 <b>다시 수정하기</b>를 누르세요. 회계 담당 화면에는 다시 ‘작성 중’으로 보입니다.
+            {shortTime(info.submittedAt)}에 제출했습니다. 고칠 내용이 있으면 <b>다시 수정하기</b>를 누르세요. 부팀장 화면에는 다시 ‘작성 중’으로 보입니다.
           </p>
         )}
 
@@ -217,7 +217,7 @@ export function TeamPage({ teamId }: { teamId: SubteamId }) {
               <li>위에 <b className="text-ink">작성자</b>를 적습니다.</li>
               <li><b className="text-ink">항목 추가</b>로 줄을 만들고 ★ 칸을 채웁니다. 요청금액은 단위 × 단가 + 배송비로 자동 계산됩니다.</li>
               <li>이미 엑셀로 적어 둔 게 있으면 <b className="text-ink">붙여넣기</b>나 <b className="text-ink">양식 파일 가져오기</b>로 옮깁니다.</li>
-              <li>다 적었으면 <b className="text-ink">회계 담당에게 제출하기</b>를 누릅니다. 회계 담당이 세부팀 것을 모아 본부 회계에 냅니다.</li>
+              <li>다 적었으면 <b className="text-ink">부팀장에게 제출하기</b>를 누릅니다. 부팀장이 세부팀 것을 모아 본부 회계에 냅니다.</li>
             </ol>
           </section>
           <CategoryGuide />
@@ -241,7 +241,7 @@ export function TeamPage({ teamId }: { teamId: SubteamId }) {
       <ConfirmModal
         open={askSubmit}
         title="빈 칸이 있는데 제출할까요?"
-        message={`확인이 필요한 곳이 ${counts.warn}개 있습니다 (아래 '제출 전 확인'). 회계 담당이 볼 수 있도록 그래도 제출할 수 있고, 나중에 다시 수정할 수도 있습니다.`}
+        message={`확인이 필요한 곳이 ${counts.warn}개 있습니다 (아래 '제출 전 확인'). 부팀장이 볼 수 있도록 그래도 제출할 수 있고, 나중에 다시 수정할 수도 있습니다.`}
         confirmLabel="그래도 제출"
         onCancel={() => setAskSubmit(false)}
         onConfirm={submit}

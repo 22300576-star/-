@@ -53,7 +53,7 @@ export interface TeamInfo {
   contact: string;
   status: TeamStatus;
   submittedAt: string | null;
-  /** 회계 담당이 세부팀에게 남기는 메모 */
+  /** 부팀장이 세부팀에게 남기는 메모 */
   memo: string;
   updatedAt: string | null;
 }
@@ -64,7 +64,7 @@ export interface BudgetDoc {
   /** 저장할 때마다 1씩 오른다 */
   rev: number;
   updatedAt: string | null;
-  /** 양식 E4 작성자 (통합본을 내는 회계 담당) */
+  /** 양식 E4 작성자 (통합본을 내는 부팀장) */
   writer: string;
   /** 양식 H4 연락처 */
   contact: string;

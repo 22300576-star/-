@@ -69,7 +69,7 @@ function CopyLink({ path, label }: { path: string; label: string }) {
   );
 }
 
-/** 회계 담당 통합 화면: 세부팀 제출 현황 · 통합 목록 · 요약 · 검사 · 통합 엑셀 */
+/** 부팀장 통합 화면: 세부팀 제출 현황 · 통합 목록 · 요약 · 검사 · 통합 엑셀 */
 export function IntegrationPage() {
   const toast = useToast();
   const { doc, status, error, pendingCount, dispatch, restore } = useBudget();
@@ -200,7 +200,7 @@ export function IntegrationPage() {
           <div className="flex flex-col gap-5">
             <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
               <div className="min-w-0">
-                <p className="text-xs font-semibold text-petal-300">회계 담당 · 세부팀 요청서를 모아 본부 회계에 제출합니다</p>
+                <p className="text-xs font-semibold text-petal-300">부팀장 · 세부팀 요청서를 모아 본부 회계에 제출합니다</p>
                 <h1 className="mt-1 text-[1.75rem] leading-tight text-[#F9D7E7] sm:text-[2.2rem]">2027 HanST {TEAM.name} 통합 예산요청서</h1>
                 <div className="mt-2 flex flex-wrap items-center gap-2">
                   <span className="num rounded-full bg-white/10 px-2.5 py-0.5 text-xs font-bold text-brand-100">
@@ -216,7 +216,7 @@ export function IntegrationPage() {
                   </span>
                   <span className="rounded-lg border border-white/10 bg-[#252A4C] px-3 py-2 text-sm font-semibold text-brand-100">{TEAM.name}</span>
                 </div>
-                <NightInput label="작성자" star value={doc.writer} placeholder="회계 담당 이름" onCommit={(v) => dispatch({ t: 'meta', patch: { writer: v } })} />
+                <NightInput label="작성자" star value={doc.writer} placeholder="부팀장 이름" onCommit={(v) => dispatch({ t: 'meta', patch: { writer: v } })} />
                 <NightInput label="연락처" value={doc.contact} placeholder="010-0000-0000" inputMode="tel" onCommit={(v) => dispatch({ t: 'meta', patch: { contact: v } })} />
               </div>
             </div>
