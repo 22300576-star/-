@@ -1,99 +1,60 @@
-# 2027 HanST 예결산 웹 서비스
+# 2027 HanST 기획운영팀 예산요청서
 
-2027 한동대학교 한스트(HanST)의 6개 팀(본부·기획운영·데코·새섬·미디어·지원) 예산 편성, 지출 집행, 영수증 증빙, 결산 공개를 하나로 처리하는 Next.js 앱입니다.
-구현 명세는 [`PROMPT.md`](./PROMPT.md), 레퍼런스(2026 창문축제 예결산 사이트) 분석은 [`reference-notes.md`](./reference-notes.md)에 있습니다.
+기획운영팀 세부팀(**Day1&5 · Day2 · Day3 · Day4 · 채플팀 · 기운 팀장진**)이 웹에서 예산요청서를 쓰면, 기획운영팀 회계 담당이 한 화면에서 모아 **본부 양식(`2027_HanST_예산요청서_양식.xlsx`) 그대로** 엑셀을 내려받아 본부 회계에 제출하는 Next.js 앱입니다. 결산은 다루지 않습니다.
 
-| 경로 | 설명 |
-|---|---|
-| `/` | 공개 뷰 / 관리자 진입 선택 |
-| `/` | 한 페이지. 상단 **[작성 | 보기]** 로 전환 (비밀번호 없음) |
-| `/?mode=view` | 공개용 대시보드 (차트·예결산서·인쇄) |
-| `/?s=hanst-2027#d=…` | 데이터가 담긴 공유 링크 — 읽기 전용 |
-| `/admin`, `/s/{id}` | 예전 주소. `/` 로 자동 이동 |
+| 경로 | 쓰는 사람 | 내용 |
+|---|---|---|
+| `/` | 회계 담당 | 통합 현황 — 세부팀별 제출 상태·금액·메모, 통합 목록(본부 회계 칸 포함), 요약(양식 '요약' 시트의 3개 표), 제출 전 검사, 통합 엑셀 내려받기, 백업 |
+| `/t/day15` · `/t/day2` · `/t/day3` · `/t/day4` · `/t/chapel` · `/t/lead` | 각 세부팀 | 세부팀 예산요청서 작성·제출 |
+| `/admin`, `/s/{id}` | — | 예전 주소. `/`로 이동 |
+
+## 진행 순서
+
+1. 회계 담당이 `/`의 세부팀 카드에서 **링크 복사**로 각 세부팀에 작성 주소를 보냅니다.
+2. 세부팀은 작성자를 적고 **항목 추가**로 줄을 만들어 ★ 칸을 채웁니다. 요청금액은 `단위 × 단가 + 배송비`로 자동 계산됩니다(양식 J열과 같은 식, 배송비만 있는 줄도 됨).
+   이미 엑셀로 적어 둔 것은 **엑셀에서 붙여넣기**(셀 복사·붙여넣기)나 **양식 파일 가져오기**(같은 양식 .xlsx)로 옮깁니다.
+3. 다 쓰면 **회계 담당에게 제출하기**. 제출하면 그 세부팀 표가 잠기고, 고칠 때는 **다시 수정하기**를 누릅니다.
+4. 회계 담당 화면에는 세부팀이 적는 내용이 몇 초 안에 들어옵니다. 고칠 게 있으면 카드에 메모를 남기고 **수정 요청**을 누릅니다(메모는 세부팀 화면 위에 보입니다).
+5. **제출 전 검사**와 **요약**을 확인하고 **통합 예산요청서 엑셀 내려받기** → 본부 회계에 제출합니다.
+
+## 내려받는 엑셀
+
+- `public/templates/hanst-2027-budget-request.xlsx`(본부 양식 원본)에 값만 채웁니다. 서식·드롭다운(데이터 유효성)·조건부 서식·수식·'요약' 시트는 원본 그대로입니다.
+- 항목번호는 세부팀 순서대로 `기운-001`부터 붙습니다. 양식의 세부팀 목록(설정!L열)은 6개 세부팀으로 바뀝니다.
+- 수식 결과를 미리 채워 두고, 엑셀이 파일을 열 때 다시 계산하도록 표시합니다.
+- 양식이 200줄(10~209행)이라 200줄이 넘으면 내려받기를 막습니다.
+- 세부팀 화면의 **이 세부팀만 엑셀로 받기**는 같은 양식에 그 세부팀 줄만 채웁니다.
+
+## 저장 방식
+
+- 모든 세부팀이 **공용 문서 하나**를 함께 씁니다. Netlify에 배포하면 **Netlify Blobs**(스토어 `hanst-budget`, 키 `request-2027`)에 저장되며 따로 DB를 만들 필요가 없습니다.
+- 고친 내용은 칸 단위 작업으로 서버에 보내고, 서버는 "읽기 → 적용 → 그 사이 아무도 안 바꿨을 때만 쓰기"를 반복하므로 여러 사람이 동시에 고쳐도 서로 덮어쓰지 않습니다.
+- 연결이 끊겨도 보내지 못한 작업은 그 브라우저에 남아 있다가 다시 연결되면 보냅니다.
+- 회계 화면의 **백업 받기**(JSON)로 전체를 내려받고 **백업으로 되돌리기**로 복원할 수 있습니다.
+
+## 주의: 비밀번호가 없습니다
+
+요청에 따라 로그인·비밀번호가 없습니다. 주소를 아는 사람은 누구나 모든 세부팀 내용을 보고 고칠 수 있습니다. 주소는 기획운영팀 안에서만 공유하고, 제출 전후로 백업을 받아 두세요.
 
 ## 로컬 실행
 
 ```bash
 npm install
 npm run dev      # http://localhost:3000
-npm run build && npm start
 ```
 
-## Vercel 배포
+개발 모드(`next dev`, `netlify dev`)는 Netlify Blobs 대신 `.data/budget.json` 파일에 저장합니다. 빌드 후 실행할 때는 `HANST_STORE=file npm start`로 같은 파일 저장소를 씁니다.
 
-1. Vercel에서 이 저장소를 Import
-2. **Root Directory**를 `hanst-budget`로 지정 (Framework: Next.js 자동 인식)
+## 배포 (Netlify)
 
-## 작성 방법
-
-총학생회 예·결산 작성 방식(장 → 관 → 항 표 한 장)을 그대로 따릅니다. 예시 데이터는 없습니다.
-
-1. **단계** — 예산안(편성) · 추가경정안(바뀐 것만, 비우면 예산안 그대로) · 결산안(실제 지출)
-2. **팀 탭** — 6개 팀 + 총계
-3. **수입·지출 표** — `장 → 관 → 항`을 고릅니다.
-   - 운영비: 관을 목록에서 고름 (지출: 사무환경·사업보조·조직관리·지원비 / 수입: 이월금·학생경비)
-   - 정기·비정기 사업비: 관 = **사업명을 직접 적음**
-   - 기타 사업비: 관 = 기타 사업비 (예비비·재해 손실)
-4. **금액은 산출근거로 적습니다** — 금액이나 산출근거 칸을 누르면 편집 창이 열립니다.
-   - 내역 | 단가 | 수량 | 재원(학생회비/비학생회비) | 더함/뺌 → 금액·합계·문장이 자동으로 만들어집니다
-   - 한 항에 두 재원을 섞어 적을 수 있습니다
-   - **주문내역 붙여넣기**: `명찰 1,200 30`, `현수막 68,000원 x 2개`, 엑셀 표(내역·단가·수량)
-   - 추경·결산에서는 **예산안 산출근거 가져오기**
-5. **품의** — 비고의 품의 버튼으로 지출품의서(거래처·내역·금액·영수증)를 올리고, **결산안에 반영**하면 결산 금액이 채워집니다.
-6. **부분계·총계·총괄**(수입/지출/잔액 × 재원)이 자동 계산되고, 검사·계정과목 찾기·장·관 전부 보기가 옆에 있습니다.
-
-## 데이터 저장과 공유 링크 (프로토타입 한계)
-
-- 데이터는 브라우저 `localStorage`(`hanst-budget:v1:doc`)에 저장됩니다. **다른 기기·브라우저에서는 관리자 데이터가 보이지 않습니다.**
-- 그래서 작성 화면의 공유 링크 바에서 **데이터 포함 링크**(기본 켜짐)를 복사하세요. `/?s={id}#d=…` 형태로 데이터를 압축해 주소에 담아, 어느 기기에서나 같은 내용이 보입니다. 이미지 영수증 원본은 용량 때문에 링크에서 빠지며, URL 영수증은 그대로 보입니다.
-- 링크 종류: **실시간**(같은 브라우저에서 최신 데이터) / **스냅샷**(발급 시점 고정).
-- 예시 데이터는 없습니다. 처음 열면 빈 표에서 시작합니다.
-- 비밀번호가 없습니다. 작성 내용은 그 브라우저에만 저장되므로, 다른 사람은 공유 링크로 받은 내용을 읽기만 할 수 있습니다.
-
-## Supabase로 전환
-
-UI는 `lib/budgetStore.ts`의 `BudgetStore` 인터페이스만 사용합니다. 같은 인터페이스로 `SupabaseBudgetStore`를 만들고 파일 맨 아래 교체 지점 한 줄만 바꾸면 됩니다. 영수증 이미지는 Storage 버킷 `receipts`에 올리고 경로를 저장하세요. 전환하면 위의 기기 간 공유 한계가 사라집니다.
-
-```sql
-create table documents (
-  id uuid primary key default gen_random_uuid(),
-  title text not null, org_name text not null, fiscal_year int not null,
-  version int not null default 1, updated_at timestamptz not null default now()
-);
-create table incomes (
-  id uuid primary key default gen_random_uuid(),
-  document_id uuid references documents(id) on delete cascade,
-  gwan text not null, name text not null, fund text not null check (fund in ('학생회비','비학생회비')),
-  amount bigint not null default 0, actual_amount bigint, basis text default '', note text default ''
-);
-create table allocations (
-  document_id uuid references documents(id) on delete cascade,
-  team_id text not null, amount bigint not null default 0,
-  primary key (document_id, team_id)
-);
-create table budget_items (
-  id uuid primary key default gen_random_uuid(),
-  document_id uuid references documents(id) on delete cascade,
-  team_id text not null, hang text not null, name text not null, vendor text default '',
-  fund text not null, unit_price bigint not null, quantity int not null, unit_label text default '',
-  budget_amount bigint generated always as (unit_price * quantity) stored,
-  revised_amount bigint, actual_amount bigint, executed_at date,
-  payment_method text check (payment_method in ('공용카드','계좌이체','개인선결제')),
-  reason text default '', receipt_kind text, receipt_path text,
-  status text not null default '예산편성', note text default '',
-  created_at timestamptz default now(), updated_at timestamptz default now()
-);
-create table share_links (
-  share_id text primary key, document_id uuid references documents(id) on delete cascade,
-  mode text not null check (mode in ('live','snapshot')), snapshot jsonb, created_at timestamptz default now()
-);
--- RLS: anon은 share_links를 통한 select만 허용, 쓰기는 authenticated(관리자)만.
-```
+`netlify.toml`(Node 20, `@netlify/plugin-nextjs`) 그대로 배포합니다. 저장소를 연결해 배포한다면 Base directory를 `hanst-budget`로 지정합니다. 저장소가 Netlify Blobs라서 다른 호스팅에서는 `lib/server/budgetStore.ts`의 저장 부분을 바꿔야 합니다.
 
 ## 구조
 
 ```
-app/            page.tsx · admin/page.tsx · s/[shareId]/page.tsx
-components/     BudgetDashboard(공개 본문) · PublicView · admin/(Workspace·steps·cells) · dashboard/ · table/ · summary/ · modals/ · layout/ · ui/
-lib/            types · teams · accounts(장·관·항) · calc(집계·상태·검사) · emptyDoc · templates · paste · items · budgetStore · csv · image · format · useBudget
+app/              page.tsx(통합) · t/[team]/page.tsx(세부팀) · api/budget/route.ts(저장 API) · admin · s/[shareId](예전 주소)
+components/       request/(IntegrationPage · TeamPage · RequestTable · cells · ItemDialog · ImportDialog · SummaryTables · parts · useEditor) · brand/ · ui/
+lib/request/      constants(세부팀·분류·목록) · types · model(입력 정리·작업 적용) · calc(금액·합계·요약·검사) · xlsx(양식 채우기·읽기) · paste · useBudget(동기화)
+lib/server/       budgetStore(Netlify Blobs / 파일)
+public/templates/ hanst-2027-budget-request.xlsx(본부 양식 원본)
 ```

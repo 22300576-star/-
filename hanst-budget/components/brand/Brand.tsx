@@ -30,7 +30,7 @@ export function Logo({ size = 'sm', className = '' }: { size?: 'sm' | 'lg'; clas
   );
 }
 
-/** 모든 화면 맨 위 남색 띠: 로고 + 서비스 이름 + (작성/보기 전환) */
+/** 모든 화면 맨 위 남색 띠: 로고 + 서비스 이름 + 오른쪽 링크 */
 export function SiteBar({ right }: { right?: ReactNode }) {
   return (
     <div className="no-print relative overflow-hidden bg-night">
@@ -39,7 +39,7 @@ export function SiteBar({ right }: { right?: ReactNode }) {
         <a href="/" className="flex items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-petal">
           <Logo className="w-[72px] sm:w-[84px]" />
           <span className="font-display text-lg leading-none text-brand-100 sm:text-xl">
-            예·결산
+            예산요청서
             <span className="ml-2 hidden text-sm text-petal-300 sm:inline">한스트 기획운영팀</span>
           </span>
         </a>

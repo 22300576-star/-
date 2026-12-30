@@ -1,5 +1,5 @@
-import { BudgetApp } from '@/components/BudgetApp';
+import { IntegrationPage } from '@/components/request/IntegrationPage';
 
 export default function Home() {
-  return <BudgetApp />;
+  return <IntegrationPage />;
 }

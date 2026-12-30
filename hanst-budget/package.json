@@ -9,13 +9,13 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@netlify/blobs": "10.7.4",
+    "jszip": "3.10.1",
     "lucide-react": "0.468.0",
-    "lz-string": "1.5.0",
     "nanoid": "5.0.9",
     "next": "14.2.35",
     "react": "18.3.1",
-    "react-dom": "18.3.1",
-    "recharts": "2.15.0"
+    "react-dom": "18.3.1"
   },
   "devDependencies": {
     "@netlify/plugin-nextjs": "^5.16.10",
