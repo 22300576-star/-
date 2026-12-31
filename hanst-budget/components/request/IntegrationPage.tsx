@@ -1,6 +1,6 @@
 'use client';
 
-import { Check, Copy, Database, Download, ExternalLink, FileSpreadsheet, FileUp, Plus, Trash2, Upload } from 'lucide-react';
+import { Check, Copy, Database, Download, ExternalLink, FileSpreadsheet, FileUp, LogOut, Plus, Trash2, Upload } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { NightCard, SiteBar } from '@/components/brand/Brand';
@@ -72,7 +72,25 @@ function CopyLink({ path, label }: { path: string; label: string }) {
 /** 부팀장 통합 화면: 세부팀 제출 현황 · 통합 목록 · 요약 · 검사 · 통합 엑셀 */
 export function IntegrationPage() {
   const toast = useToast();
-  const { doc, status, error, pendingCount, dispatch, restore } = useBudget();
+  const { doc, status, error, pendingCount, dispatch, restore } = useBudget({
+    onDenied: () => {
+      toast('관리자 로그인이 풀렸습니다. 다시 로그인해 주세요.', 'error');
+      setTimeout(() => window.location.reload(), 1200);
+    },
+  });
+  const logout = async () => {
+    await fetch('/api/admin/logout', { method: 'POST' }).catch(() => null);
+    window.location.href = '/';
+  };
+  const bar = (
+    <SiteBar
+      right={
+        <button type="button" className="btn-on-night min-h-[36px] px-3" onClick={logout}>
+          <LogOut className="h-4 w-4" /> 로그아웃
+        </button>
+      }
+    />
+  );
   const [tab, setTab] = useState<Tab>('list');
   const [showAccounting, setShowAccounting] = useState(false);
   const [askExport, setAskExport] = useState(false);
@@ -100,7 +118,7 @@ export function IntegrationPage() {
   if (!doc)
     return (
       <>
-        <SiteBar />
+        {bar}
         <main className="mx-auto max-w-[1400px] px-4 py-10 text-sm text-ink-sub sm:px-6" aria-busy="true">
           불러오는 중…
         </main>
@@ -192,7 +210,7 @@ export function IntegrationPage() {
 
   return (
     <>
-      <SiteBar />
+      {bar}
       <main className="mx-auto flex max-w-[1400px] flex-col gap-5 px-4 py-6 sm:px-6">
         <SubteamNav current="all" />
 

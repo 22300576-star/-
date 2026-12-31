@@ -45,11 +45,13 @@ async function call(method: 'GET' | 'POST', body?: unknown, query = ''): Promise
     body: body ? JSON.stringify(body) : undefined,
   });
   const data = (await res.json().catch(() => ({}))) as { doc?: unknown; unchanged?: boolean; error?: string };
-  if (!res.ok) throw new Error(data.error || `서버 오류 (${res.status})`);
+  if (!res.ok) throw Object.assign(new Error(data.error || `서버 오류 (${res.status})`), { status: res.status });
   return data;
 }
 
-export function useBudget() {
+export function useBudget(opts: { onDenied?: () => void } = {}) {
+  const onDenied = useRef(opts.onDenied);
+  onDenied.current = opts.onDenied;
   const [server, setServer] = useState<BudgetDoc | null>(null);
   const [pending, setPending] = useState<Op[]>([]);
   const [status, setStatus] = useState<SyncStatus>('loading');
@@ -99,9 +101,18 @@ export function useBudget() {
       setError(null);
       setStatus(pendingRef.current.length ? 'saving' : 'saved');
     } catch (e) {
-      failures.current += 1;
-      setError(e instanceof Error ? e.message : '저장하지 못했습니다');
-      setStatus('offline');
+      if ((e as { status?: number }).status === 403) {
+        // 권한이 없는 작업은 다시 보내도 소용없다: 버리고 서버 내용으로 되돌린다
+        setQueue(pendingRef.current.slice(batch.length));
+        failures.current = 0;
+        setError(e instanceof Error ? e.message : '권한이 없습니다');
+        setStatus(pendingRef.current.length ? 'saving' : 'saved');
+        onDenied.current?.();
+      } else {
+        failures.current += 1;
+        setError(e instanceof Error ? e.message : '저장하지 못했습니다');
+        setStatus('offline');
+      }
     } finally {
       inflight.current = false;
     }

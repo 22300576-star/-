@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { needsAdmin, tokenFromCookieHeader, verifyToken } from '@/lib/server/adminAuth';
 import { readDoc, restoreDoc, StoreConflictError, updateDoc } from '@/lib/server/budgetStore';
 
 export const dynamic = 'force-dynamic';
@@ -29,6 +30,10 @@ export async function GET(req: Request) {
 export async function POST(req: Request) {
   const body = (await req.json().catch(() => null)) as { ops?: unknown; restore?: unknown } | null;
   if (!body || (body.ops === undefined && body.restore === undefined)) return json({ error: '잘못된 요청입니다.' }, 400);
+  // 백업 되돌리기·작성자·메모·회계 칸은 부팀장(관리자 로그인)만
+  if ((body.restore !== undefined || needsAdmin(body.ops)) && !verifyToken(tokenFromCookieHeader(req.headers.get('cookie')))) {
+    return json({ error: '부팀장 관리자 로그인이 필요합니다. 다시 로그인해 주세요.', code: 'admin_required' }, 403);
+  }
   try {
     const doc = body.restore !== undefined ? await restoreDoc(body.restore) : await updateDoc(body.ops);
     return json({ doc });

@@ -1,6 +1,6 @@
 'use client';
 
-import { ClipboardList, ClipboardPaste, FileDown, FileUp, LayoutDashboard, MessageSquareText, PencilLine, Plus, Send, Trash2 } from 'lucide-react';
+import { ClipboardList, ClipboardPaste, FileDown, FileUp, Home, LockKeyhole, MessageSquareText, PencilLine, Plus, Send, Trash2 } from 'lucide-react';
 import Link from 'next/link';
 import { useCallback, useState } from 'react';
 import { NightCard, SiteBar } from '@/components/brand/Brand';
@@ -21,13 +21,13 @@ export function SubteamNav({ current }: { current: SubteamId | 'all' }) {
   return (
     <nav aria-label="세부팀" className="scrollbar-none -mx-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0">
       <Link
-        href="/"
+        href="/admin"
         aria-current={current === 'all' ? 'page' : undefined}
         className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-4 py-1.5 text-sm font-semibold transition ${
           current === 'all' ? 'border-night bg-night text-brand-100 shadow-card' : 'border-line bg-white text-ink-sub hover:border-petal-300 hover:text-ink'
         }`}
       >
-        <LayoutDashboard className="h-4 w-4" aria-hidden /> 통합 현황
+        <LockKeyhole className="h-4 w-4" aria-hidden /> 통합 현황 (관리자)
       </Link>
       {SUBTEAMS.map((s) => (
         <Link
@@ -98,7 +98,7 @@ export function TeamPage({ teamId }: { teamId: SubteamId }) {
       <SiteBar
         right={
           <Link href="/" className="btn-on-night min-h-[36px] px-3">
-            <LayoutDashboard className="h-4 w-4" /> 통합 현황
+            <Home className="h-4 w-4" /> 처음으로
           </Link>
         }
       />

@@ -1,5 +1,5 @@
-import { IntegrationPage } from '@/components/request/IntegrationPage';
+import { HomePage } from '@/components/request/HomePage';
 
 export default function Home() {
-  return <IntegrationPage />;
+  return <HomePage />;
 }
