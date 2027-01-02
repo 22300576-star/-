@@ -89,8 +89,8 @@ export function useEditor(
 
   /** 빈 줄을 세부팀 끝에 넣고 첫 칸으로 */
   const add = useCallback(
-    (team: SubteamId) => {
-      const it = blankItem(team, nanoid(12), new Date().toISOString());
+    (team: SubteamId, page = '') => {
+      const it = blankItem(team, nanoid(12), new Date().toISOString(), page ? { page } : {});
       const before = document.activeElement;
       dispatch({ t: 'add', item: it });
       let tries = 0;

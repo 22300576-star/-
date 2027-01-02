@@ -170,7 +170,7 @@ export interface Issue {
 }
 
 export const FIELD_LABEL: Record<ItemField, string> = {
-  subteam: '세부팀', program: '활용 프로그램', category: '분류', item: '품목(내역)', qty: '단위(숫자)', unit: '단위명',
+  subteam: '세부팀', page: '페이지', program: '활용 프로그램', category: '분류', item: '품목(내역)', qty: '단위(숫자)', unit: '단위명',
   unitPrice: '단가', shipping: '배송비', basis: '산출근거', priority: '중요도', method: '지출 방법', needDate: '지출 필요일',
   vendor: '거래 업체', note: '링크·비고', approved: '승인액', fund: '재원', adjustReason: '조정 사유',
 };
@@ -248,9 +248,14 @@ export function teamIssues(doc: BudgetDoc, team: SubteamId): Issue[] {
   const out: Issue[] = [];
   const info = doc.teams[team];
   if (!info.writer.trim()) out.push({ level: 'warn', team, text: '작성자가 비어 있습니다' });
-  orderedItems(doc.items)
-    .filter((it) => it.subteam === team && !isBlank(it))
-    .forEach((it, i) => out.push(...itemIssues(it, rowLabel(it, `${i + 1}번`), false)));
+  // 번호는 페이지마다 1번부터 (화면 표와 같게). 페이지가 여럿이면 페이지 이름을 붙인다
+  const pages = info.pages;
+  for (const p of pages) {
+    const prefix = pages.length > 1 ? `${p.name} ` : '';
+    doc.items
+      .filter((it) => it.subteam === team && it.page === p.id && !isBlank(it))
+      .forEach((it, i) => out.push(...itemIssues(it, rowLabel(it, `${prefix}${i + 1}번`), false)));
+  }
   return out;
 }
 

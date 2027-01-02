@@ -16,6 +16,8 @@ interface Props {
   open: boolean;
   /** 세부팀 화면이면 그 세부팀, 통합 화면이면 auto (B열 세부팀대로 나눔) */
   target: SubteamId | 'auto';
+  /** 세부팀 화면에서 가져올 페이지 (id·이름) */
+  page?: { id: string; name: string };
   kind: 'file' | 'paste';
   /** 그 세부팀에 이미 있는 줄 수 (바꾸기 안내용) */
   existing: number;
@@ -25,7 +27,7 @@ interface Props {
   onClose: () => void;
 }
 
-export function ImportDialog({ open, target, kind, existing, writerEmpty, onApply, onClose }: Props) {
+export function ImportDialog({ open, target, page, kind, existing, writerEmpty, onApply, onClose }: Props) {
   const [rows, setRows] = useState<ImportedRow[] | null>(null);
   const [fileInfo, setFileInfo] = useState<{ name: string; writer: string; contact: string } | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -87,7 +89,7 @@ export function ImportDialog({ open, target, kind, existing, writerEmpty, onAppl
     for (const { r, team } of placed) {
       let op = byTeam.get(team);
       if (!op) {
-        op = { t: 'import', team, items: [], mode: target === 'auto' ? 'append' : mode };
+        op = { t: 'import', team, items: [], mode: target === 'auto' ? 'append' : mode, ...(target !== 'auto' && page ? { page: page.id } : {}) };
         byTeam.set(team, op);
       }
       op.items.push(blankItem(team, nanoid(12), now, r.patch));
@@ -109,7 +111,7 @@ export function ImportDialog({ open, target, kind, existing, writerEmpty, onAppl
       subtitle={
         target === 'auto'
           ? 'B열(세부팀)을 보고 세부팀별로 나눠 넣습니다.'
-          : `가져온 줄은 모두 ${targetName}에 들어갑니다.`
+          : `가져온 줄은 모두 ${targetName}${page ? `의 ‘${page.name}’ 페이지` : ''}에 들어갑니다.`
       }
       footer={
         <>

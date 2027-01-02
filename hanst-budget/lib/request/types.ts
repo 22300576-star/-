@@ -5,6 +5,8 @@ export interface RequestItem {
   id: string;
   /** B 세부팀 ★ */
   subteam: SubteamId;
+  /** 세부팀이 나눠 둔 페이지 (TeamInfo.pages의 id). 엑셀 양식에는 없는 칸 */
+  page: string;
   /** C 활용 프로그램 */
   program: string;
   /** D 분류 ★ */
@@ -46,8 +48,16 @@ export type ItemPatch = Partial<Pick<RequestItem, ItemField>>;
 
 export type TeamStatus = 'draft' | 'submitted';
 
+/** 세부팀이 스스로 나누는 예산요청서 페이지 (예: 1차 예산요청서) */
+export interface BudgetPage {
+  id: string;
+  name: string;
+}
+
 /** 세부팀별 작성 정보 */
 export interface TeamInfo {
+  /** 페이지 목록. 늘 하나 이상 있다 */
+  pages: BudgetPage[];
   /** 세부팀 작성자 */
   writer: string;
   contact: string;
@@ -80,4 +90,5 @@ export type Op =
   | { t: 'del'; id: string }
   | { t: 'team'; team: SubteamId; patch: Partial<Pick<TeamInfo, 'writer' | 'contact' | 'status' | 'memo'>> }
   | { t: 'meta'; patch: Partial<Pick<BudgetDoc, 'writer' | 'contact'>> }
-  | { t: 'import'; team: SubteamId; items: RequestItem[]; mode: 'append' | 'replace' };
+  | { t: 'import'; team: SubteamId; items: RequestItem[]; mode: 'append' | 'replace'; /** 있으면 그 페이지에만 넣고, 바꾸기도 그 페이지만 */ page?: string }
+  | { t: 'page'; team: SubteamId; action: 'add' | 'rename' | 'del'; id: string; name?: string };
