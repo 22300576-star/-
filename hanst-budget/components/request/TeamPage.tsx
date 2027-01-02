@@ -1,6 +1,6 @@
 'use client';
 
-import { ClipboardList, ClipboardPaste, FileDown, FileUp, Home, LockKeyhole, MessageSquareText, PencilLine, Plus, Send, Trash2 } from 'lucide-react';
+import { ClipboardList, FileDown, FileUp, Home, LockKeyhole, MessageSquareText, PencilLine, Plus, Send } from 'lucide-react';
 import Link from 'next/link';
 import { nanoid } from 'nanoid';
 import { useCallback, useEffect, useState } from 'react';
@@ -52,7 +52,7 @@ export function TeamPage({ teamId }: { teamId: SubteamId }) {
   const toast = useToast();
   const { doc, status, error, pendingCount, dispatch } = useBudget();
   const team = subteamById(teamId) ?? SUBTEAMS[0];
-  const [importKind, setImportKind] = useState<'file' | 'paste' | null>(null);
+  const [importKind, setImportKind] = useState<'file' | null>(null);
   const [askSubmit, setAskSubmit] = useState(false);
 
   const items = doc ? doc.items.filter((i) => i.subteam === teamId) : [];
@@ -226,18 +226,6 @@ export function TeamPage({ teamId }: { teamId: SubteamId }) {
               <button type="button" className="btn-primary" onClick={() => editor.add(teamId, page.id)} disabled={submitted}>
                 <Plus className="h-4 w-4" /> 항목 추가
               </button>
-              <button
-                type="button"
-                className="btn-secondary enabled:hover:border-red-200 enabled:hover:bg-red-50 enabled:hover:text-over"
-                onClick={editor.deleteSelected}
-                disabled={submitted || !editor.selectedCount}
-                title={editor.selectedCount ? undefined : '표 왼쪽 네모로 지울 줄을 고르세요'}
-              >
-                <Trash2 className="h-4 w-4" /> 선택 항목 삭제{editor.selectedCount ? ` (${editor.selectedCount})` : ''}
-              </button>
-              <button type="button" className="btn-secondary" onClick={() => setImportKind('paste')} disabled={submitted}>
-                <ClipboardPaste className="h-4 w-4" /> 엑셀에서 붙여넣기
-              </button>
               <button type="button" className="btn-secondary" onClick={() => setImportKind('file')} disabled={submitted}>
                 <FileUp className="h-4 w-4" /> 양식 파일 가져오기
               </button>
@@ -250,7 +238,7 @@ export function TeamPage({ teamId }: { teamId: SubteamId }) {
           </div>
           <p className="text-xs text-ink-sub">
             <span className="text-petal-600">★</span> 필수 · <span className="rounded bg-amber-50 px-1 ring-1 ring-inset ring-amber-200">노란 칸</span> 아직 비었거나 목록 밖 값 ·{' '}
-            <span className="rounded bg-slate-100 px-1">회색 칸</span> 자동 계산 · 고치면 바로 공용 목록에 저장되고, Enter는 아래 줄로 갑니다. 지울 줄은 왼쪽 네모로 고른 뒤 <b className="font-semibold text-ink">선택 항목 삭제</b>를 누릅니다.
+            <span className="rounded bg-slate-100 px-1">회색 칸</span> 자동 계산 · 고치면 바로 공용 목록에 저장되고, Enter는 아래 줄로 갑니다. 줄을 지우려면 그 줄 오른쪽의 휴지통을 누릅니다.
           </p>
           <RequestTable
             caption={`${team.name} ${page.name} 예산요청 항목`}
@@ -263,9 +251,6 @@ export function TeamPage({ teamId }: { teamId: SubteamId }) {
             onDelete={editor.onDelete}
             onDuplicate={editor.onDuplicate}
             onOpen={editor.onOpen}
-            selected={editor.selected}
-            onToggle={editor.onToggle}
-            onToggleAll={editor.onToggleAll}
             empty={
               <span className="flex flex-col items-center gap-3">
                 ‘{page.name}’ 페이지에 아직 적은 항목이 없습니다.
@@ -291,7 +276,7 @@ export function TeamPage({ teamId }: { teamId: SubteamId }) {
               <li>위에 <b className="text-ink">작성자</b>를 적습니다.</li>
               <li>필요하면 <b className="text-ink">새 페이지</b>로 ‘1차 예산요청서’, ‘2차 예산요청서’처럼 페이지를 나눕니다. 줄은 지금 고른 페이지에 적힙니다.</li>
               <li><b className="text-ink">항목 추가</b>로 줄을 만들고 ★ 칸을 채웁니다. 요청금액은 단위 × 단가 + 배송비로 자동 계산됩니다.</li>
-              <li>이미 엑셀로 적어 둔 게 있으면 <b className="text-ink">붙여넣기</b>나 <b className="text-ink">양식 파일 가져오기</b>로 옮깁니다.</li>
+              <li>이미 엑셀로 적어 둔 게 있으면 <b className="text-ink">양식 파일 가져오기</b>로 옮깁니다.</li>
               <li>다 적었으면 <b className="text-ink">부팀장에게 제출하기</b>를 누릅니다. 부팀장이 세부팀 것을 모아 본부 회계에 냅니다.</li>
             </ol>
           </section>
